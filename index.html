@@ -1,127 +1,197 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>bh-builds | UI/UX &#9632; Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f8f7">
+
+  <title>bh-builds | UI/UX · Builder</title>
+  <meta name="description" content="Budi Hermawan — UI/UX design, web applications, dashboards, and digital transformation tools.">
+
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
   <script>
-    (function () {
+    (() => {
       try {
-        if (localStorage.getItem('bh-builds-theme') === 'dark') {
-          document.documentElement.classList.add('dark-theme');
+        if (localStorage.getItem("bh-builds-theme") === "dark") {
+          document.documentElement.classList.add("dark-theme");
         }
-      } catch (e) {}
+      } catch {}
     })();
   </script>
+
   <style>
+    /* =========================================
+       DESIGN TOKENS
+    ========================================= */
+
     :root {
-      /* Teal Editorial Palette (Light Theme Default) */
-      --bg-base: #f2f8f7;
-      --bg-surface: rgba(255, 255, 255, 0.90);
-      --bg-surface-hover: #ffffff;
-      --border-subtle: rgba(32, 70, 81, 0.14);
-      --border-highlight: rgba(36, 112, 116, 0.48);
-      --text-primary: #15212b;
-      --text-secondary: #204651;
-      --text-muted: #4b6c75;
+      color-scheme: light;
 
-      /* Teal Accents */
-      --accent-olive: #247074;
-      --accent-olive-deep: #204651;
-      --accent-sage: #309d8e;
-      --accent-sage-soft: rgba(48, 157, 142, 0.14);
-      --accent-moss: #288681;
-      --accent-sand: #3aa993;
+      --bg: #f2f8f7;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-hover: #ffffff;
 
-      --shadow-card: 0 14px 34px -10px rgba(21, 33, 43, 0.10), 0 2px 6px rgba(21, 33, 43, 0.04);
-      --shadow-card-hover: 0 20px 42px -10px rgba(32, 70, 81, 0.18), 0 4px 12px rgba(32, 70, 81, 0.06);
-      --glow-radial: radial-gradient(circle at 50% -10%, rgba(85, 200, 157, 0.22) 0%, rgba(242, 248, 247, 0) 68%);
+      --border: rgba(32, 70, 81, 0.13);
+      --border-strong: rgba(36, 112, 116, 0.42);
+
+      --text: #15212b;
+      --text-secondary: #365762;
+      --text-muted: #66818a;
+
+      --accent: #247074;
+      --accent-deep: #204651;
+      --accent-green: #309d8e;
+      --accent-soft: rgba(48, 157, 142, 0.11);
+
+      --shadow:
+        0 8px 28px -10px rgba(21, 33, 43, 0.12),
+        0 2px 5px rgba(21, 33, 43, 0.035);
+
+      --shadow-hover:
+        0 20px 42px -12px rgba(32, 70, 81, 0.18),
+        0 4px 12px rgba(32, 70, 81, 0.05);
+
+      --radius-card: 22px;
+      --radius-control: 12px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    html.dark-theme,
-    body.dark-theme {
-      --bg-base: #15212b;
-      --bg-surface: rgba(32, 70, 81, 0.55);
-      --bg-surface-hover: rgba(32, 70, 81, 0.85);
-      --border-subtle: rgba(85, 200, 157, 0.16);
-      --border-highlight: rgba(85, 200, 157, 0.52);
-      --text-primary: #eefaf6;
+    html.dark-theme {
+      color-scheme: dark;
+
+      --bg: #15212b;
+      --surface: rgba(32, 70, 81, 0.48);
+      --surface-hover: rgba(32, 70, 81, 0.78);
+
+      --border: rgba(85, 200, 157, 0.15);
+      --border-strong: rgba(85, 200, 157, 0.48);
+
+      --text: #eefaf6;
       --text-secondary: #b4ded3;
-      --text-muted: #78aeb2;
+      --text-muted: #85b3b5;
 
-      --accent-olive: #55c89d;
-      --accent-olive-deep: #8df9a2;
-      --accent-sage: #309d8e;
-      --accent-sage-soft: rgba(85, 200, 157, 0.16);
-      --accent-moss: #68d8a0;
-      --accent-sand: #8df9a2;
+      --accent: #55c89d;
+      --accent-deep: #8df9a2;
+      --accent-green: #309d8e;
+      --accent-soft: rgba(85, 200, 157, 0.13);
 
-      --shadow-card: 0 14px 36px -8px rgba(10, 18, 24, 0.55);
-      --shadow-card-hover: 0 20px 44px -8px rgba(10, 18, 24, 0.72);
-      --glow-radial: radial-gradient(circle at 50% -10%, rgba(36, 112, 116, 0.32) 0%, rgba(21, 33, 43, 0) 68%);
+      --shadow:
+        0 12px 32px -10px rgba(0, 0, 0, 0.38);
+
+      --shadow-hover:
+        0 20px 42px -10px rgba(0, 0, 0, 0.5);
     }
 
-    *, *::before, *::after {
+    /* =========================================
+       RESET & BASE
+    ========================================= */
+
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html, body {
-      width: 100%;
+    html {
+      min-height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
       min-height: 100dvh;
-      overflow-x: hidden !important;
-      overflow-y: auto !important;
-      background-color: var(--bg-base);
-      background-image: var(--glow-radial);
+      overflow-x: hidden;
+      background: var(--bg);
+      background-image:
+        radial-gradient(
+          circle at 50% -10%,
+          rgba(85, 200, 157, 0.18),
+          transparent 65%
+        );
       background-attachment: fixed;
-      color: var(--text-primary);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
-      transition: background-color 0.38s ease, color 0.38s ease;
+      transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
     }
 
-    /* Subtle organic paper-grain & dot grid */
     body::before {
-      content: '';
+      content: "";
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(var(--border-subtle) 1.1px, transparent 1.1px);
-      background-size: 26px 26px;
-      pointer-events: none;
       z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 32px 32px;
     }
 
-    /* Centered Viewport Shell with Vertical Scroll Support */
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* =========================================
+       PAGE LAYOUT
+    ========================================= */
+
     .viewport-shell {
       position: relative;
       z-index: 1;
+
       width: 100%;
+      max-width: 1440px;
+      min-height: 100vh;
       min-height: 100dvh;
-      max-width: 1420px;
+
       margin: 0 auto;
-      padding: clamp(18px, 3vh, 34px) clamp(16px, 2.5vw, 36px);
+      padding: clamp(20px, 3vh, 36px)
+               clamp(18px, 3vw, 42px);
+
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: clamp(16px, 2.6vh, 26px);
+      gap: clamp(24px, 4vh, 42px);
     }
 
-    /* Editorial Top Bar */
+    /* =========================================
+       HEADER
+    ========================================= */
+
     .topbar {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-shrink: 0;
-      padding-bottom: clamp(4px, 0.8vh, 10px);
+      gap: 24px;
+
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
 
     .brand-group {
@@ -135,7 +205,6 @@
       width: 48px;
       height: 48px;
       object-fit: contain;
-      display: block;
       flex-shrink: 0;
       transition: transform 0.25s ease;
     }
@@ -147,7 +216,6 @@
     .brand-info {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
       gap: 5px;
       min-width: 0;
     }
@@ -155,69 +223,80 @@
     .brand-title-row {
       display: flex;
       align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 9px;
     }
 
     .brand-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(18px, 2vw, 22px);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(19px, 2vw, 23px);
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.045em;
+      white-space: nowrap;
+    }
+
+    .role-badge,
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+
+      padding: 4px 10px;
+      border-radius: 999px;
+
+      font-size: 11px;
+      font-weight: 600;
       white-space: nowrap;
     }
 
     .role-badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--bg-surface);
+      background: var(--surface);
       color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-      white-space: nowrap;
+      border: 1px solid var(--border);
     }
 
     .availability-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--accent-sage-soft);
-      color: var(--accent-olive-deep);
-      border: 1px solid var(--border-highlight);
-      white-space: nowrap;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      border: 1px solid var(--border-strong);
     }
 
     .pulse-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--accent-olive);
-      box-shadow: 0 0 8px var(--accent-olive);
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
       animation: pulse 2.2s infinite;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-shrink: 0;
     }
 
-    /* Sun / Moon Pure CSS Morph Toggle Switch (.tgl-02 style) */
+    /* =========================================
+       SUN / MOON THEME SWITCH
+    ========================================= */
+
     .tgl-02__scene {
       --day: #55c89d;
       --night: #204651;
+
       position: relative;
       display: inline-flex;
       align-items: center;
@@ -227,16 +306,24 @@
     .tgl-02__sw {
       appearance: none;
       -webkit-appearance: none;
+
+      position: relative;
       display: block;
+
       width: 70px;
       height: 36px;
+
+      border: 1px solid var(--border);
       border-radius: 20px;
-      border: 1px solid var(--border-subtle);
+
       background: linear-gradient(var(--day), #8df9a2);
-      position: relative;
-      cursor: pointer;
-      transition: background 0.45s ease, border-color 0.35s ease;
       box-shadow: inset 0 2px 5px rgba(21, 33, 43, 0.22);
+
+      cursor: pointer;
+
+      transition:
+        background 0.45s ease,
+        border-color 0.35s ease;
     }
 
     .tgl-02__sw:checked {
@@ -244,55 +331,89 @@
       border-color: rgba(85, 200, 157, 0.38);
     }
 
+    /* Sun / Moon */
     .tgl-02__sw::before {
       content: "";
+
       position: absolute;
       top: 3px;
       left: 4px;
+
       width: 28px;
       height: 28px;
       border-radius: 50%;
+
       background: transparent;
-      box-shadow: inset 0 0 0 14px #ffd54f, 0 0 12px rgba(255, 200, 60, 0.8);
-      transition: transform 0.45s cubic-bezier(0.3, 1.2, 0.4, 1), box-shadow 0.45s ease;
+
+      box-shadow:
+        inset 0 0 0 14px #ffd54f,
+        0 0 12px rgba(255, 200, 60, 0.8);
+
+      transition:
+        transform 0.45s var(--ease),
+        box-shadow 0.45s ease;
+
       z-index: 1;
     }
 
     .tgl-02__sw:checked::before {
       transform: translateX(32px);
-      box-shadow: inset -8px -4px 0 1px #eefaf6, 0 0 10px rgba(141, 249, 162, 0.45);
+
+      box-shadow:
+        inset -8px -4px 0 1px #eefaf6,
+        0 0 10px rgba(141, 249, 162, 0.45);
     }
 
+    /* Stars */
     .tgl-02__stars {
       position: absolute;
       top: 9px;
       left: 12px;
+
       width: 2px;
       height: 2px;
       border-radius: 50%;
+
       background: #fff;
-      box-shadow: 10px 4px 0 #fff, 4px 14px 0 0 #8df9a2, 16px 16px 0 #fff, 24px 7px 0 0 #8df9a2;
+
+      box-shadow:
+        10px 4px 0 #fff,
+        4px 14px 0 #8df9a2,
+        16px 16px 0 #fff,
+        24px 7px 0 #8df9a2;
+
       opacity: 0;
-      transition: opacity 0.45s ease;
       pointer-events: none;
+
+      transition: opacity 0.45s ease;
     }
 
     .tgl-02__sw:checked ~ .tgl-02__stars {
       opacity: 0.95;
     }
 
+    /* Cloud */
     .tgl-02__cloud {
       position: absolute;
       top: 19px;
       right: 12px;
+
       width: 18px;
       height: 7px;
       border-radius: 8px;
+
       background: #fff;
-      box-shadow: -7px -4px 0 -1px #fff, 6px -3px 0 -2px #fff;
+
+      box-shadow:
+        -7px -4px 0 -1px #fff,
+        6px -3px 0 -2px #fff;
+
       opacity: 0.95;
-      transition: opacity 0.45s ease, transform 0.45s ease;
       pointer-events: none;
+
+      transition:
+        opacity 0.45s ease,
+        transform 0.45s ease;
     }
 
     .tgl-02__sw:checked ~ .tgl-02__cloud {
@@ -301,164 +422,150 @@
     }
 
     .tgl-02__sw:focus-visible {
-      outline: 3px solid var(--accent-olive);
-      outline-offset: 3px;
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .tgl-02__sw,
-      .tgl-02__sw::before,
-      .tgl-02__stars,
-      .tgl-02__cloud,
-      .carousel-track {
-        transition: none;
-      }
-    }
+    /* =========================================
+       BUTTONS
+    ========================================= */
 
-    .cta-btn {
-      height: 42px;
-      padding: 0 18px;
-      border-radius: 12px;
-      border: none;
-      background: var(--accent-olive);
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      white-space: nowrap;
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(36, 112, 116, 0.26);
-    }
-
-    html.dark-theme .cta-btn,
-    body.dark-theme .cta-btn {
-      color: #15212b;
-    }
-
-    .cta-btn:hover {
-      background: var(--accent-olive-deep);
-      transform: translateY(-1px);
-    }
-
-    /* Official WhatsApp Button Styling */
+    .cta-btn,
     .whatsapp-btn {
-      height: 42px;
-      padding: 0 18px;
-      border-radius: 12px;
-      border: none;
-      background: #25D366;
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
+      min-height: 42px;
+      padding: 0 17px;
+
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      cursor: pointer;
-      transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-      white-space: nowrap;
+
+      border: 0;
+      border-radius: var(--radius-control);
+
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+
       text-decoration: none;
-      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.32);
+      white-space: nowrap;
+      cursor: pointer;
+
+      transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .cta-btn {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(36, 112, 116, 0.22);
+    }
+
+    html.dark-theme .cta-btn {
+      color: #15212b;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-deep);
+      transform: translateY(-1px);
+    }
+
+    .whatsapp-btn {
+      background: #25d366;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
     }
 
     .whatsapp-btn:hover {
       background: #1ebe5d;
       transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.42);
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
     }
 
+    .cta-btn:active,
     .whatsapp-btn:active {
       transform: scale(0.98);
     }
 
-    /* =========================================================
-       APPS SHOWCASE CAROUSEL (Side-Flanked Navigation Arrows)
-       ========================================================= */
+    /* =========================================
+       CAROUSEL
+    ========================================= */
+
     .carousel-section {
       width: 100%;
-      flex: 0 1 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-top: clamp(2px, 0.5vh, 6px);
-      margin-bottom: clamp(4px, 0.8vh, 10px);
+      gap: 16px;
     }
 
     .carousel-stage {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: clamp(10px, 1.4vw, 18px);
+      gap: clamp(10px, 1.5vw, 20px);
     }
 
     .carousel-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--text-primary);
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+
+      border: 1px solid var(--border);
+      border-radius: 50%;
+
+      background: var(--surface);
+      color: var(--text);
+
       cursor: pointer;
-      transition: all 0.22s ease;
-      box-shadow: 0 6px 18px rgba(21, 33, 43, 0.08);
+
+      transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
     }
 
     .carousel-btn:hover:not(:disabled) {
-      border-color: var(--border-highlight);
-      background: var(--accent-olive);
-      color: #ffffff;
-      transform: scale(1.06);
-      box-shadow: 0 8px 20px rgba(36, 112, 116, 0.26);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: scale(1.05);
     }
 
-    html.dark-theme .carousel-btn:hover:not(:disabled),
-    body.dark-theme .carousel-btn:hover:not(:disabled) {
+    html.dark-theme .carousel-btn:hover:not(:disabled) {
       color: #15212b;
     }
 
-    .carousel-btn:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-
     .carousel-btn:disabled {
-      opacity: 0.36;
+      opacity: 0.32;
       cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .carousel-btn:focus-visible {
-      outline: 2px solid var(--accent-olive);
-      outline-offset: 2px;
     }
 
     .carousel-viewport {
-      flex: 1 1 auto;
+      flex: 1;
       min-width: 0;
+
       overflow: hidden;
-      padding: 6px 2px 12px;
+      padding: 8px 2px 14px;
+
       touch-action: pan-y;
     }
 
     .carousel-track {
       --visible-cards: 3;
       --gap: 20px;
+
       display: flex;
       align-items: stretch;
       gap: var(--gap);
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+
+      transition: transform 0.42s var(--ease);
       will-change: transform;
     }
 
@@ -467,72 +574,108 @@
       cursor: grabbing;
     }
 
+    /* =========================================
+       APPLICATION CARDS
+    ========================================= */
+
     .app-card {
       position: relative;
-      flex: 0 0 calc((100% - (var(--gap) * (var(--visible-cards) - 1))) / var(--visible-cards));
-      background: var(--bg-surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: clamp(16px, 2vh, 22px) clamp(18px, 1.8vw, 24px);
+
+      flex: 0 0 calc(
+        (100% - (var(--gap) * (var(--visible-cards) - 1)))
+        / var(--visible-cards)
+      );
+
+      min-width: 0;
+      min-height: 350px;
+
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-width: 0;
-      text-decoration: none;
+
+      padding: 22px;
+
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+
+      background: var(--surface);
       color: inherit;
+      text-decoration: none;
+
+      box-shadow: var(--shadow);
+
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+
       cursor: pointer;
       user-select: none;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.26s ease, box-shadow 0.26s ease, background-color 0.26s ease;
+
+      transition:
+        transform 0.28s var(--ease),
+        border-color 0.25s ease,
+        box-shadow 0.28s ease,
+        background-color 0.25s ease;
     }
 
-    /* Subtle top accent line on hover */
     .app-card::before {
-      content: '';
+      content: "";
+
       position: absolute;
       top: 0;
-      left: 18px;
-      right: 18px;
+      left: 20px;
+      right: 20px;
+
       height: 3px;
       border-radius: 0 0 4px 4px;
-      background: linear-gradient(90deg, var(--accent-olive), var(--accent-sage));
+
+      background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--accent-green)
+      );
+
       opacity: 0;
       transition: opacity 0.25s ease;
     }
 
     .app-card:hover {
       transform: translateY(-4px);
-      border-color: var(--border-highlight);
-      background: var(--bg-surface-hover);
-      box-shadow: var(--shadow-card-hover);
-    }
 
-    .app-card:active {
-      transform: scale(0.99);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+
+      box-shadow: var(--shadow-hover);
     }
 
     .app-card:hover::before {
       opacity: 1;
     }
 
+    .app-card:active {
+      transform: scale(0.99);
+    }
+
     .card-header {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
-      gap: 12px;
+      gap: 13px;
       flex-shrink: 0;
     }
 
     .app-icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+
+      border: 1px solid rgba(36, 112, 116, 0.22);
+      border-radius: 14px;
+
+      background: var(--accent-soft);
+      color: var(--accent);
+
       transition: transform 0.25s ease;
     }
 
@@ -540,143 +683,149 @@
       transform: scale(1.06);
     }
 
-    .icon-olive {
-      background: rgba(36, 112, 116, 0.12);
-      color: var(--accent-olive);
-      border: 1px solid rgba(36, 112, 116, 0.28);
+    .app-title {
+      min-width: 0;
+
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(17px, 1.4vw, 19px);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.03em;
     }
 
     .card-body {
-      margin: 13px 0 auto;
-      padding: 2px 0 14px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      gap: 9px;
+      gap: 12px;
+
+      margin-top: 18px;
+      padding-bottom: 18px;
+
+      flex: 1;
     }
 
-    .app-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(17px, 1.4vw, 19.5px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      line-height: 1.25;
-      min-width: 0;
-    }
-
-    p.app-desc {
-      font-size: clamp(13.5px, 1.05vw, 14.5px);
+    .app-desc {
+      font-size: 14px;
+      line-height: 1.65;
       color: var(--text-secondary);
-      line-height: 1.5;
-      white-space: normal;
-      overflow-wrap: break-word;
-      display: block;
+      overflow-wrap: anywhere;
     }
 
     .app-desc-list {
-      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-top: 2px;
+      gap: 9px;
+
+      list-style: none;
     }
 
     .app-desc-list li {
-      font-size: clamp(12.5px, 0.98vw, 13.5px);
-      color: var(--text-secondary);
-      line-height: 1.42;
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 9px;
+
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
     }
 
     .app-desc-list li::before {
-      content: '\25AA';
-      color: var(--accent-olive);
-      font-size: 11px;
-      line-height: 1.55;
+      content: "▪";
+      color: var(--accent);
       flex-shrink: 0;
+      font-size: 11px;
+      line-height: 1.8;
     }
 
     .card-footer {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 11px;
-      padding-top: 11px;
-      border-top: 1px solid var(--border-subtle);
-      flex-shrink: 0;
+      gap: 12px;
+
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
     .tech-tags {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
     }
 
     .tech-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(48, 157, 142, 0.10);
-      color: var(--text-muted);
+      padding: 4px 8px;
+
       border: 1px solid rgba(48, 157, 142, 0.18);
+      border-radius: 7px;
+
+      background: var(--accent-soft);
+      color: var(--text-muted);
+
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
       white-space: nowrap;
     }
 
-    /* Action Button Style for launch-hint */
     .launch-hint {
       width: 100%;
-      min-height: 38px;
-      padding: 7px 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border-highlight);
-      background: var(--accent-sage-soft);
+      min-height: 42px;
+
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13.5px;
+      gap: 10px;
+
+      padding: 8px 13px;
+
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13px;
       font-weight: 700;
-      color: var(--accent-olive-deep);
-      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+
+      transition:
+        background-color 0.22s ease,
+        color 0.22s ease,
+        border-color 0.22s ease;
     }
 
     .launch-arrow {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
-      line-height: 1;
+
+      font-size: 16px;
       transition: transform 0.22s ease;
     }
 
     .app-card:hover .launch-hint {
-      background: var(--accent-olive);
-      border-color: var(--accent-olive);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(36, 112, 116, 0.24);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    html.dark-theme .app-card:hover .launch-hint {
+      color: #15212b;
     }
 
     .app-card:hover .launch-arrow {
       transform: translateX(3px);
     }
 
-    html.dark-theme .app-card:hover .launch-hint,
-    body.dark-theme .app-card:hover .launch-hint {
-      color: #15212b;
-    }
+    /* =========================================
+       CAROUSEL PAGINATION
+    ========================================= */
 
-    /* Pagination Dots & Slide Counter */
     .carousel-footer-bar {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-top: 2px;
+      gap: 14px;
     }
 
     .carousel-dots {
@@ -687,66 +836,88 @@
     }
 
     .carousel-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      border: none;
-      background: var(--border-subtle);
-      cursor: pointer;
+      width: 7px;
+      height: 7px;
       padding: 0;
-      transition: width 0.28s ease, background-color 0.28s ease;
+
+      border: 0;
+      border-radius: 999px;
+
+      background: var(--border);
+      cursor: pointer;
+
+      transition:
+        width 0.25s ease,
+        background-color 0.25s ease;
     }
 
     .carousel-dot:hover {
-      background: var(--accent-sage);
+      background: var(--accent-green);
     }
 
     .carousel-dot.active {
-      width: 28px;
-      background: var(--accent-olive);
+      width: 24px;
+      background: var(--accent);
     }
 
     .carousel-counter {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 2px 9px;
+      padding: 4px 9px;
+
+      border: 1px solid var(--border);
       border-radius: 999px;
-      background: var(--bg-surface);
+
+      background: var(--surface);
       color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
+
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
     }
 
-    /* Compact Bottom Footer */
+    /* =========================================
+       FOOTER
+    ========================================= */
+
     .bottombar {
       width: 100%;
+
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
+      gap: 16px;
+
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+
       color: var(--text-muted);
-      flex-shrink: 0;
-      padding-top: clamp(6px, 1vh, 12px);
+      font-size: 12.5px;
     }
 
     .stack-summary {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      text-align: right;
     }
 
-    /* Contact Modal */
+    /* =========================================
+       CONTACT MODAL
+    ========================================= */
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(21, 33, 43, 0.62);
-      backdrop-filter: blur(8px);
+      z-index: 100;
+
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 50;
+
+      padding: 18px;
       overflow-y: auto;
+
+      background: rgba(21, 33, 43, 0.62);
+
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .modal-backdrop.open {
@@ -762,15 +933,19 @@
     .modal-card {
       width: 100%;
       max-width: 500px;
-      background: var(--bg-base);
-      border: 1px solid var(--border-highlight);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 24px 54px rgba(21, 33, 43, 0.28);
+      margin: auto;
+
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin: auto;
+      gap: 18px;
+
+      padding: 26px;
+
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+
+      background: var(--bg);
+      box-shadow: 0 24px 60px rgba(21, 33, 43, 0.28);
     }
 
     .modal-top {
@@ -781,116 +956,120 @@
     }
 
     .modal-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 20px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.035em;
     }
 
     .modal-close {
       width: 36px;
       height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      cursor: pointer;
+      flex-shrink: 0;
+
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+
+      border: 1px solid var(--border);
+      border-radius: 10px;
+
+      background: var(--surface);
+      color: var(--text-secondary);
+
+      cursor: pointer;
+      transition: background-color 0.2s ease;
     }
 
     .modal-close:hover {
-      color: var(--text-primary);
-      border-color: var(--border-highlight);
+      background: var(--surface-hover);
+      color: var(--text);
     }
 
     .modal-desc {
-      font-size: 14.5px;
-      line-height: 1.55;
       color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
     }
 
     .modal-features {
-      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      background: var(--bg-surface);
-      padding: 14px 16px;
+      gap: 10px;
+
+      list-style: none;
+
+      padding: 15px;
+
+      border: 1px solid var(--border);
       border-radius: 14px;
-      border: 1px solid var(--border-subtle);
+
+      background: var(--surface);
     }
 
     .modal-features li {
-      font-size: 13.5px;
-      color: var(--text-primary);
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      line-height: 1.4;
+
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
     }
 
     .modal-features li::before {
-      content: '\25AA';
-      color: var(--accent-olive);
-      font-weight: 700;
+      content: "▪";
+      color: var(--accent);
       flex-shrink: 0;
     }
 
     .modal-actions {
       display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      align-items: center;
       gap: 10px;
-      margin-top: 4px;
-      width: 100%;
     }
 
-    .modal-actions .cta-btn,
-    .modal-actions .whatsapp-btn {
-      flex: 1 1 0;
+    .modal-actions > a {
+      flex: 1;
       min-width: 0;
-      padding: 0 14px;
+      padding: 0 12px;
     }
 
-    /* =========================================================
-       TABLET BREAKPOINT (641px - 1080px) -> 2 Visible Cards
-       ========================================================= */
+    /* =========================================
+       TABLET
+    ========================================= */
+
     @media (max-width: 1080px) {
       .carousel-track {
         --visible-cards: 2;
         --gap: 16px;
       }
 
-      .carousel-btn {
-        width: 40px;
-        height: 40px;
-      }
-
       .bottombar {
         flex-direction: column;
         text-align: center;
-        gap: 6px;
+        gap: 8px;
+      }
+
+      .stack-summary {
+        text-align: center;
       }
     }
 
-    /* =========================================================
-       MOBILE BREAKPOINT (<= 640px) -> 1 Visible Card & Touch-Friendly
-       ========================================================= */
+    /* =========================================
+       MOBILE
+    ========================================= */
+
     @media (max-width: 640px) {
       .viewport-shell {
-        padding: 16px 10px 24px;
-        gap: 16px;
+        padding: 18px 12px 24px;
+        gap: 24px;
         justify-content: flex-start;
       }
 
       .topbar {
-        padding: 0 4px 4px;
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 16px;
+        padding-bottom: 14px;
       }
 
       .brand-group {
@@ -936,414 +1115,830 @@
       }
 
       .app-card {
-        padding: 16px 15px;
+        min-height: 360px;
+        padding: 18px;
         border-radius: 18px;
       }
 
       .app-title {
-        font-size: 17.5px;
+        font-size: 17px;
       }
 
-      p.app-desc {
-        font-size: 14px;
-        line-height: 1.5;
+      .app-desc {
+        font-size: 13.5px;
       }
 
       .app-desc-list li {
-        font-size: 13px;
-        line-height: 1.45;
+        font-size: 12.5px;
       }
 
       .bottombar {
-        flex-direction: column;
         align-items: center;
         text-align: center;
-        font-size: 12.5px;
-        gap: 6px;
-        padding: 8px 4px 0;
-      }
-
-      .stack-summary {
-        font-size: 11px;
-        line-height: 1.4;
-      }
-
-      .modal-card {
-        padding: 20px 18px;
-        border-radius: 18px;
-      }
-
-      .modal-actions {
+        font-size: 12px;
         gap: 8px;
       }
 
-      .modal-actions .cta-btn,
-      .modal-actions .whatsapp-btn {
-        font-size: 13px;
-        padding: 0 10px;
+      .stack-summary {
+        font-size: 10.5px;
+        line-height: 1.6;
+      }
+
+      .modal-card {
+        padding: 22px 18px;
+        border-radius: 20px;
+      }
+
+      .modal-actions {
+        flex-direction: column;
+      }
+
+      .modal-actions > a {
+        width: 100%;
+        flex: auto;
+      }
+    }
+
+    /* =========================================
+       REDUCED MOTION
+    ========================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
+
 <body>
   <main class="viewport-shell">
-    <!-- Top Header -->
+
+    <!-- HEADER -->
     <header class="topbar">
       <div class="brand-group">
-        <img src="./man.png" alt="Budi Hermawan" class="brand-icon">
+        <img
+          src="./man.png"
+          alt="Budi Hermawan"
+          class="brand-icon"
+        >
+
         <div class="brand-info">
           <div class="brand-title-row">
             <h1 class="brand-name">Budi Hermawan</h1>
-            <span class="availability-pill"><span class="pulse-dot"></span>Available</span>
+
+            <span class="availability-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Available
+            </span>
           </div>
-          <span class="role-badge">&#9632; UI/UX &#9632; Builder</span>
+
+          <span class="role-badge">■ UI/UX · Builder</span>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <label class="tgl-02__scene" for="themeSwitch" title="Toggle Light / Dark Theme">
-          <input type="checkbox" id="themeSwitch" class="tgl-02__sw" role="switch" aria-label="Toggle Dark Mode">
+
+        <!-- SUN / MOON TOGGLE -->
+        <label
+          class="tgl-02__scene"
+          for="themeSwitch"
+          title="Toggle light and dark theme"
+        >
+          <input
+            type="checkbox"
+            id="themeSwitch"
+            class="tgl-02__sw"
+            role="switch"
+            aria-label="Toggle dark mode"
+          >
+
           <span class="tgl-02__stars" aria-hidden="true"></span>
           <span class="tgl-02__cloud" aria-hidden="true"></span>
         </label>
-        <button type="button" class="cta-btn" id="openContactBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
+
+        <button
+          type="button"
+          class="cta-btn"
+          id="openContactBtn"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 6-10 7L2 6"/>
           </svg>
-          <span>Contact</span>
+
+          Contact
         </button>
       </div>
     </header>
 
-    <!-- Apps Showcase Carousel -->
-    <section class="carousel-section" aria-label="Featured Web Applications">
+    <!-- APPLICATION SHOWCASE -->
+    <section
+      class="carousel-section"
+      aria-label="Featured web applications"
+    >
       <div class="carousel-stage">
-        <button type="button" class="carousel-btn" id="prevSlideBtn" aria-label="Previous applications">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
+
+        <button
+          type="button"
+          class="carousel-btn"
+          id="prevSlideBtn"
+          aria-label="Previous applications"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="15 18 9 12 15 6"/>
           </svg>
         </button>
 
-        <div class="carousel-viewport" id="carouselViewport">
-          <div class="carousel-track" id="carouselTrack">
-            <!-- App 1: Dashboard TB (Links to https://tb-surveillance-me.github.io/DashboardTB/) -->
-            <a href="https://tb-surveillance-me.github.io/DashboardTB/" target="_blank" rel="noopener" class="app-card" data-category="health-analytics">
+        <div
+          class="carousel-viewport"
+          id="carouselViewport"
+        >
+          <div
+            class="carousel-track"
+            id="carouselTrack"
+          >
+
+            <!-- APPLICATION 1 -->
+            <a
+              href="https://tb-surveillance-me.github.io/DashboardTB/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="app-card"
+            >
               <div class="card-header">
-                <div class="app-icon-box icon-olive">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-                    <line x1="8" y1="2" x2="8" y2="18"></line>
-                    <line x1="16" y1="6" x2="16" y2="22"></line>
+                <div class="app-icon-box">
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 3v18h18"/>
+                    <path d="m7 14 4-4 4 3 5-7"/>
                   </svg>
                 </div>
+
                 <h2 class="app-title">Dashboard TB</h2>
               </div>
+
               <div class="card-body">
-                <p class="app-desc">Tuberculosis surveillance and regional performance dashboard visualizing case detection, treatment coverage, and geographic distribution.</p>
+                <p class="app-desc">
+                  Tuberculosis surveillance and regional performance
+                  dashboard visualizing case detection, treatment
+                  coverage, and geographic distribution.
+                </p>
+
                 <ul class="app-desc-list">
-                  <li>Interactive regional choropleth mapping with light/dark theme adaptation</li>
-                  <li>KPI scorecards, target achievement tracking, and customizable data table filters</li>
+                  <li>
+                    Interactive regional choropleth mapping with
+                    light and dark theme adaptation
+                  </li>
+                  <li>
+                    KPI scorecards, target achievement tracking,
+                    and customizable data table filters
+                  </li>
                 </ul>
               </div>
+
               <div class="card-footer">
                 <div class="tech-tags">
                   <span class="tech-tag">GeoJSON Map</span>
                   <span class="tech-tag">Health KPIs</span>
                   <span class="tech-tag">Vanilla JS</span>
                 </div>
+
                 <span class="launch-hint">
-                  <span>Live Apps</span>
+                  <span>Open Dashboard</span>
                   <span class="launch-arrow">→</span>
                 </span>
               </div>
             </a>
 
-            <!-- App 2: GeoAttend (Links to https://bh-builds.github.io/geoattend-v0.2/) -->
-            <a href="https://bh-builds.github.io/geoattend-v0.2/" target="_blank" rel="noopener" class="app-card" data-category="field">
+            <!-- APPLICATION 2 -->
+            <a
+              href="https://bh-builds.github.io/geoattend-v0.2/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="app-card"
+            >
               <div class="card-header">
-                <div class="app-icon-box icon-olive">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
+                <div class="app-icon-box">
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="2.5"/>
                   </svg>
                 </div>
+
                 <h2 class="app-title">GeoAttend</h2>
               </div>
+
               <div class="card-body">
-                <p class="app-desc">Geofenced facial-recognition attendance web app combining GPS boundary validation with server-side AI assisted.</p>
+                <p class="app-desc">
+                  Geofenced attendance application combining GPS
+                  boundary validation with AI-assisted identity
+                  verification.
+                </p>
+
                 <ul class="app-desc-list">
-                  <li>Self-hosted @vladmandic/human v3.3.6 models &amp; interactive Leaflet geofence map</li>
-                  <li>Automated offscreen photo cropping &amp; timestamp logging to Google Drive/Sheets</li>
+                  <li>
+                    Self-hosted Human.js models and interactive
+                    Leaflet geofence mapping
+                  </li>
+                  <li>
+                    Automated photo processing and timestamp
+                    logging to Google Drive and Sheets
+                  </li>
                 </ul>
               </div>
+
               <div class="card-footer">
                 <div class="tech-tags">
                   <span class="tech-tag">Leaflet</span>
                   <span class="tech-tag">Human.js</span>
                   <span class="tech-tag">Google Drive</span>
                 </div>
+
                 <span class="launch-hint">
-                  <span>Live Apps</span>
+                  <span>Open Application</span>
                   <span class="launch-arrow">→</span>
                 </span>
               </div>
             </a>
 
-            <!-- App 3: MonGRC (Links to https://bh-builds.github.io/mongrc-v0.2/) -->
-            <a href="https://bh-builds.github.io/mongrc-v0.2/" target="_blank" rel="noopener" class="app-card" data-category="governance">
+            <!-- APPLICATION 3 -->
+            <a
+              href="https://bh-builds.github.io/mongrc-v0.2/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="app-card"
+            >
               <div class="card-header">
-                <div class="app-icon-box icon-olive">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <div class="app-icon-box">
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                    <path d="m9 12 2 2 4-4"/>
                   </svg>
                 </div>
+
                 <h2 class="app-title">MonGRC</h2>
               </div>
+
               <div class="card-body">
-                <p class="app-desc">Executive monitoring dashboard for tracking maturity of governance, compliance, internal controls, public services and organizational risks management.</p>
+                <p class="app-desc">
+                  Executive monitoring dashboard for governance,
+                  compliance, internal controls, public services,
+                  and organizational risk management.
+                </p>
+
                 <ul class="app-desc-list">
-                  <li>Real-time KPI scorecards across governance, risk, and compliance pillars</li>
-                  <li>Structured visibility into unit performance and ISO 31000 risk mitigation status</li>
+                  <li>
+                    KPI scorecards across governance, risk,
+                    and compliance pillars
+                  </li>
+                  <li>
+                    Unit performance monitoring and ISO 31000
+                    risk mitigation tracking
+                  </li>
                 </ul>
               </div>
+
               <div class="card-footer">
                 <div class="tech-tags">
                   <span class="tech-tag">GRC KPIs</span>
                   <span class="tech-tag">ISO 31000</span>
                   <span class="tech-tag">Dashboard</span>
                 </div>
+
                 <span class="launch-hint">
-                  <span>Live Apps</span>
+                  <span>Open Dashboard</span>
                   <span class="launch-arrow">→</span>
                 </span>
               </div>
             </a>
 
-            <!-- App 4: MonPerjadin (Links to Contact Me) -->
-            <article class="app-card contact-trigger" data-category="dashboard" role="button" tabindex="0">
+            <!-- APPLICATION 4 -->
+            <article
+              class="app-card contact-trigger"
+              data-contact="MonPerjadin"
+              role="button"
+              tabindex="0"
+              aria-label="Contact me about MonPerjadin"
+            >
               <div class="card-header">
-                <div class="app-icon-box icon-olive">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                <div class="app-icon-box">
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="17" rx="2"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                    <path d="m8 14 2 2 4-4"/>
                   </svg>
                 </div>
+
                 <h2 class="app-title">MonPerjadin</h2>
               </div>
+
               <div class="card-body">
-                <p class="app-desc">Employee travel monitoring dashboard aggregating schedules, rosters, and operational reporting</p>
+                <p class="app-desc">
+                  Employee travel monitoring dashboard aggregating
+                  schedules, rosters, and operational reporting.
+                </p>
+
                 <ul class="app-desc-list">
-                  <li>Interactive Daily, Weekly &amp; Monthly calendar views with weekend highlights</li>
-                  <li>Multi-dimensional pivot grouping and instant XLSX spreadsheet export</li>
+                  <li>
+                    Daily, weekly, and monthly calendar views
+                    with weekend highlights
+                  </li>
+                  <li>
+                    Multi-dimensional pivot grouping and
+                    instant XLSX spreadsheet export
+                  </li>
                 </ul>
               </div>
+
               <div class="card-footer">
                 <div class="tech-tags">
                   <span class="tech-tag">Vanilla JS</span>
                   <span class="tech-tag">SheetJS</span>
                   <span class="tech-tag">Apps Script</span>
                 </div>
+
                 <span class="launch-hint">
-                  <span>Contact Me</span>
+                  <span>Request Access</span>
                   <span class="launch-arrow">→</span>
                 </span>
               </div>
             </article>
 
-            <!-- App 5: Attendance Monitoring (Links to Contact Me) -->
-            <article class="app-card contact-trigger" data-category="dashboard" role="button" tabindex="0">
+            <!-- APPLICATION 5 -->
+            <article
+              class="app-card contact-trigger"
+              data-contact="Attendance Monitoring"
+              role="button"
+              tabindex="0"
+              aria-label="Contact me about Attendance Monitoring"
+            >
               <div class="card-header">
-                <div class="app-icon-box icon-olive">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <polyline points="16 11 18 13 22 9"></polyline>
+                <div class="app-icon-box">
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                    <path d="m16 11 2 2 4-4"/>
                   </svg>
                 </div>
+
                 <h2 class="app-title">Attendance Monitoring</h2>
               </div>
+
               <div class="card-body">
-                <p class="app-desc">Employee attendance monitoring and verification system designed for daily team check-in tracking and recap.</p>
+                <p class="app-desc">
+                  Employee attendance monitoring and verification
+                  system for daily team check-ins and reporting.
+                </p>
+
                 <ul class="app-desc-list">
-                  <li>Real-time employee presence confirmation and automated status summaries</li>
-                  <li>Centralized Google Sheets storage with GPS and timestamp tracking</li>
+                  <li>
+                    Employee presence confirmation and
+                    automated status summaries
+                  </li>
+                  <li>
+                    Centralized Google Sheets storage with
+                    GPS and timestamp tracking
+                  </li>
                 </ul>
               </div>
+
               <div class="card-footer">
                 <div class="tech-tags">
                   <span class="tech-tag">Apps Script</span>
                   <span class="tech-tag">Sheets DB</span>
                   <span class="tech-tag">Web App</span>
                 </div>
+
                 <span class="launch-hint">
-                  <span>Contact Me</span>
+                  <span>Request Access</span>
                   <span class="launch-arrow">→</span>
                 </span>
               </div>
             </article>
+
           </div>
         </div>
 
-        <button type="button" class="carousel-btn" id="nextSlideBtn" aria-label="Next applications">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
+        <button
+          type="button"
+          class="carousel-btn"
+          id="nextSlideBtn"
+          aria-label="Next applications"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="9 18 15 12 9 6"/>
           </svg>
         </button>
+
       </div>
 
       <div class="carousel-footer-bar">
-        <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Application slides"></div>
-        <span class="carousel-counter" id="carouselCounter">1–3 of 5</span>
+        <div
+          class="carousel-dots"
+          id="carouselDots"
+          aria-label="Application slides"
+        ></div>
+
+        <span
+          class="carousel-counter"
+          id="carouselCounter"
+          aria-live="polite"
+        >
+          1–3 of 5
+        </span>
       </div>
     </section>
 
-    <!-- Bottom Bar -->
+    <!-- FOOTER -->
     <footer class="bottombar">
-      <span>Internal Transformation, Executive Dashboard, Compliance and Audit Tools</span>
-      <span class="stack-summary">UI/UX Design • HTML/JS • Google Apps Script • Google Sheets</span>
+      <span>
+        Digital Transformation · Analytics · Governance · Compliance
+      </span>
+
+      <span class="stack-summary">
+        UI/UX · HTML/CSS/JS · Apps Script · Google Sheets
+      </span>
     </footer>
+
   </main>
 
-  <!-- Contact Modal -->
-  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+  <!-- CONTACT MODAL -->
+  <div
+    class="modal-backdrop"
+    id="contactModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contactModalTitle"
+    aria-hidden="true"
+  >
     <div class="modal-card">
+
       <div class="modal-top">
-        <h3 class="modal-title" id="contactModalTitle">Let’s Design &amp; Build Together</h3>
-        <button type="button" class="modal-close" id="closeContactModal" aria-label="Close contact modal">✕</button>
+        <h3 class="modal-title" id="contactModalTitle">
+          Let’s Design &amp; Build Together
+        </h3>
+
+        <button
+          type="button"
+          class="modal-close"
+          id="closeContactModal"
+          aria-label="Close contact modal"
+        >
+          ✕
+        </button>
       </div>
-      <p class="modal-desc">Looking for human-centered UI/UX design paired with clean, minimum to zero-maintenance API or web dashboard implementation? Reach out directly:</p>
+
+      <p class="modal-desc">
+        Looking for human-centered UI/UX design paired with
+        clean, low-maintenance web applications and dashboards?
+        Reach out directly.
+      </p>
+
       <ul class="modal-features">
-        <li>Intuitive Executive &amp; Operational Dashboard UI/UX</li>
-        <li>Custom Google Sheets &amp; Apps Script Web Applications</li>
-        <li>Compliance and Audit Tools</li>
-        <li>Geofenced &amp; biometrics enabled utility </li>
+        <li>Executive and operational dashboard UI/UX</li>
+        <li>Custom Google Sheets and Apps Script applications</li>
+        <li>Governance, compliance, and audit tools</li>
+        <li>Geofenced attendance and biometric verification</li>
       </ul>
+
       <div class="modal-actions">
-        <a href="https://github.com/bh-builds" target="_blank" rel="noopener" class="cta-btn">Message via GitHub</a>
-        <a href="https://wa.me/6281383126759?text=Hi%20Budi%2C%20I%20saw%20your%20portfolio%E2%80%94let%27s%20work%20together%21%20I%27d%20love%20to%20discuss%20a%20project%20with%20you." target="_blank" rel="noopener" class="whatsapp-btn" aria-label="Chat on WhatsApp +6281383126759">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+        <a
+          href="https://github.com/bh-builds"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-btn"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="https://wa.me/6281383126759?text=Hi%20Budi%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20discuss%20a%20project."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="whatsapp-btn"
+          aria-label="Chat on WhatsApp"
+        >
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88z"/>
           </svg>
-          <span>WhatsApp</span>
+
+          WhatsApp
         </a>
       </div>
+
     </div>
   </div>
 
   <script>
-    (function () {
-      // Contact Modal Logic
-      const contactModal = document.getElementById('contactModal');
-      const openContactModal = () => contactModal.classList.add('open');
+    (() => {
+      "use strict";
 
-      document.getElementById('openContactBtn').addEventListener('click', openContactModal);
-      document.querySelectorAll('.contact-trigger').forEach(card => {
-        card.addEventListener('click', () => {
-          if (!wasDragged) openContactModal();
+      /* =========================================
+         THEME
+      ========================================= */
+
+      const THEME_KEY = "bh-builds-theme";
+      const themeSwitch = document.getElementById("themeSwitch");
+
+      function applyTheme(theme, save = false) {
+        const isDark = theme === "dark";
+
+        document.documentElement.classList.toggle(
+          "dark-theme",
+          isDark
+        );
+
+        themeSwitch.checked = isDark;
+
+        if (save) {
+          try {
+            localStorage.setItem(
+              THEME_KEY,
+              isDark ? "dark" : "light"
+            );
+          } catch {}
+        }
+      }
+
+      applyTheme(
+        document.documentElement.classList.contains("dark-theme")
+          ? "dark"
+          : "light"
+      );
+
+      themeSwitch.addEventListener("change", () => {
+        applyTheme(
+          themeSwitch.checked ? "dark" : "light",
+          true
+        );
+      });
+
+      /* =========================================
+         CONTACT MODAL
+      ========================================= */
+
+      const modal = document.getElementById("contactModal");
+      const openContactBtn = document.getElementById("openContactBtn");
+      const closeContactBtn = document.getElementById("closeContactModal");
+
+      let previousFocus = null;
+
+      function openModal() {
+        previousFocus = document.activeElement;
+
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        closeContactBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        if (previousFocus && typeof previousFocus.focus === "function") {
+          previousFocus.focus();
+        }
+      }
+
+      openContactBtn.addEventListener("click", openModal);
+      closeContactBtn.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", event => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.querySelectorAll(".contact-trigger").forEach(card => {
+        card.addEventListener("click", () => {
+          if (!wasDragged) {
+            openModal();
+          }
         });
-        card.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openContactModal();
+
+        card.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openModal();
           }
         });
       });
 
-      document.getElementById('closeContactModal').addEventListener('click', () => contactModal.classList.remove('open'));
-      contactModal.addEventListener('click', e => { if (e.target === contactModal) contactModal.classList.remove('open'); });
+      /* =========================================
+         CAROUSEL
+      ========================================= */
 
-      // Sun / Moon Switch Theme Toggle with Pre-Paint localStorage Sync
-      const THEME_STORAGE_KEY = 'bh-builds-theme';
-      const themeSwitch = document.getElementById('themeSwitch');
+      const viewport = document.getElementById("carouselViewport");
+      const track = document.getElementById("carouselTrack");
 
-      function applyTheme(theme) {
-        const isDark = theme === 'dark';
-        document.documentElement.classList.toggle('dark-theme', isDark);
-        document.body.classList.toggle('dark-theme', isDark);
-        themeSwitch.checked = isDark;
-      }
+      const cards = Array.from(
+        track.querySelectorAll(".app-card")
+      );
 
-      if (document.documentElement.classList.contains('dark-theme')) {
-        applyTheme('dark');
-      }
+      const prevBtn = document.getElementById("prevSlideBtn");
+      const nextBtn = document.getElementById("nextSlideBtn");
 
-      themeSwitch.addEventListener('change', () => {
-        const nextTheme = themeSwitch.checked ? 'dark' : 'light';
-        applyTheme(nextTheme);
-        try {
-          localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-        } catch (e) {
-          // Ignore storage restrictions
-        }
-      });
-
-      // Carousel Showcase Logic
-      const viewport = document.getElementById('carouselViewport');
-      const track = document.getElementById('carouselTrack');
-      const cards = Array.from(track.querySelectorAll('.app-card'));
-      const prevBtn = document.getElementById('prevSlideBtn');
-      const nextBtn = document.getElementById('nextSlideBtn');
-      const dotsContainer = document.getElementById('carouselDots');
-      const counterEl = document.getElementById('carouselCounter');
+      const dotsContainer = document.getElementById("carouselDots");
+      const counter = document.getElementById("carouselCounter");
 
       let currentIndex = 0;
       let isDragging = false;
       let wasDragged = false;
+
       let startX = 0;
       let currentTranslate = 0;
+      let pointerId = null;
+
+      let dragResetTimer = null;
 
       function getVisibleCount() {
-        const val = parseInt(getComputedStyle(track).getPropertyValue('--visible-cards'), 10);
-        return Number.isFinite(val) && val > 0 ? val : 3;
+        const value = parseInt(
+          getComputedStyle(track).getPropertyValue("--visible-cards"),
+          10
+        );
+
+        return Number.isFinite(value) && value > 0
+          ? value
+          : 1;
       }
 
       function getStepDistance() {
         if (!cards.length) return 0;
-        const gap = parseFloat(getComputedStyle(track).gap) || 0;
+
+        const gap = parseFloat(
+          getComputedStyle(track).gap
+        ) || 0;
+
         return cards[0].getBoundingClientRect().width + gap;
       }
 
       function getMaxIndex() {
-        return Math.max(0, cards.length - getVisibleCount());
+        return Math.max(
+          0,
+          cards.length - getVisibleCount()
+        );
       }
 
       function buildDots() {
-        const maxIdx = getMaxIndex();
-        dotsContainer.innerHTML = '';
-        for (let i = 0; i <= maxIdx; i++) {
-          const dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = 'carousel-dot' + (i === currentIndex ? ' active' : '');
-          dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
-          dot.addEventListener('click', () => goTo(i));
+        const maxIndex = getMaxIndex();
+
+        dotsContainer.innerHTML = "";
+
+        for (let index = 0; index <= maxIndex; index++) {
+          const dot = document.createElement("button");
+
+          dot.type = "button";
+          dot.className = "carousel-dot";
+
+          dot.setAttribute(
+            "aria-label",
+            `Go to slide ${index + 1}`
+          );
+
+          dot.addEventListener("click", () => {
+            goTo(index);
+          });
+
           dotsContainer.appendChild(dot);
         }
       }
 
       function updateCarousel() {
-        const maxIdx = getMaxIndex();
+        const maxIndex = getMaxIndex();
         const visible = getVisibleCount();
-        currentIndex = Math.max(0, Math.min(currentIndex, maxIdx));
 
-        const offset = currentIndex * getStepDistance();
-        currentTranslate = -offset;
-        track.style.transform = `translate3d(${currentTranslate}px, 0, 0)`;
+        currentIndex = Math.max(
+          0,
+          Math.min(currentIndex, maxIndex)
+        );
+
+        currentTranslate =
+          -currentIndex * getStepDistance();
+
+        track.style.transform =
+          `translate3d(${currentTranslate}px, 0, 0)`;
 
         prevBtn.disabled = currentIndex === 0;
-        nextBtn.disabled = currentIndex >= maxIdx;
+        nextBtn.disabled = currentIndex >= maxIndex;
 
-        const startNum = currentIndex + 1;
-        const endNum = Math.min(cards.length, currentIndex + visible);
-        counterEl.textContent = visible === 1
-          ? `${startNum} of ${cards.length}`
-          : `${startNum}–${endNum} of ${cards.length}`;
+        const start = currentIndex + 1;
+        const end = Math.min(
+          cards.length,
+          currentIndex + visible
+        );
 
-        Array.from(dotsContainer.children).forEach((dot, idx) => {
-          dot.classList.toggle('active', idx === currentIndex);
-        });
+        counter.textContent = visible === 1
+          ? `${start} of ${cards.length}`
+          : `${start}–${end} of ${cards.length}`;
+
+        Array.from(dotsContainer.children).forEach(
+          (dot, index) => {
+            const active = index === currentIndex;
+
+            dot.classList.toggle("active", active);
+
+            dot.setAttribute(
+              "aria-current",
+              active ? "true" : "false"
+            );
+          }
+        );
       }
 
       function goTo(index) {
@@ -1351,73 +1946,179 @@
         updateCarousel();
       }
 
-      prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
-      nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+      prevBtn.addEventListener("click", () => {
+        goTo(currentIndex - 1);
+      });
 
-      // Pointer Drag / Swipe Support
-      viewport.addEventListener('pointerdown', e => {
-        if (e.button !== 0 && e.pointerType === 'mouse') return;
+      nextBtn.addEventListener("click", () => {
+        goTo(currentIndex + 1);
+      });
+
+      /* =========================================
+         POINTER SWIPE / DRAG
+      ========================================= */
+
+      viewport.addEventListener("pointerdown", event => {
+        if (
+          event.pointerType === "mouse" &&
+          event.button !== 0
+        ) {
+          return;
+        }
+
+        if (event.target.closest("button")) {
+          return;
+        }
+
         isDragging = true;
         wasDragged = false;
-        startX = e.clientX;
-        track.classList.add('is-dragging');
+
+        pointerId = event.pointerId;
+        startX = event.clientX;
+
+        track.classList.add("is-dragging");
+
+        try {
+          viewport.setPointerCapture(pointerId);
+        } catch {}
       });
 
-      window.addEventListener('pointermove', e => {
-        if (!isDragging) return;
-        const deltaX = e.clientX - startX;
-        if (Math.abs(deltaX) > 6) wasDragged = true;
-        track.style.transform = `translate3d(${currentTranslate + deltaX}px, 0, 0)`;
+      viewport.addEventListener("pointermove", event => {
+        if (!isDragging || event.pointerId !== pointerId) {
+          return;
+        }
+
+        const delta = event.clientX - startX;
+
+        if (Math.abs(delta) > 7) {
+          wasDragged = true;
+        }
+
+        track.style.transform =
+          `translate3d(${currentTranslate + delta}px, 0, 0)`;
       });
 
-      window.addEventListener('pointerup', e => {
+      function finishDrag(event) {
         if (!isDragging) return;
+
+        if (
+          event &&
+          pointerId !== null &&
+          event.pointerId !== pointerId
+        ) {
+          return;
+        }
+
         isDragging = false;
-        track.classList.remove('is-dragging');
-        const deltaX = e.clientX - startX;
-        const threshold = Math.min(70, getStepDistance() * 0.22);
+        pointerId = null;
 
-        if (deltaX < -threshold && currentIndex < getMaxIndex()) {
+        track.classList.remove("is-dragging");
+
+        const delta = event
+          ? event.clientX - startX
+          : 0;
+
+        const threshold = Math.min(
+          70,
+          getStepDistance() * 0.22
+        );
+
+        if (
+          delta < -threshold &&
+          currentIndex < getMaxIndex()
+        ) {
           goTo(currentIndex + 1);
-        } else if (deltaX > threshold && currentIndex > 0) {
+        } else if (
+          delta > threshold &&
+          currentIndex > 0
+        ) {
           goTo(currentIndex - 1);
         } else {
           updateCarousel();
         }
-        setTimeout(() => { wasDragged = false; }, 50);
-      });
 
-      // Prevent accidental link navigation when swiping/dragging
+        clearTimeout(dragResetTimer);
+
+        dragResetTimer = setTimeout(() => {
+          wasDragged = false;
+        }, 100);
+      }
+
+      viewport.addEventListener("pointerup", finishDrag);
+      viewport.addEventListener("pointercancel", finishDrag);
+      viewport.addEventListener("lostpointercapture", finishDrag);
+
+      /* Prevent native image/link dragging */
       cards.forEach(card => {
-        card.addEventListener('click', e => {
+        card.addEventListener("dragstart", event => {
+          event.preventDefault();
+        });
+
+        card.addEventListener("click", event => {
           if (wasDragged) {
-            e.preventDefault();
+            event.preventDefault();
+            event.stopPropagation();
           }
         });
-        card.addEventListener('dragstart', e => e.preventDefault());
       });
 
-      // Keyboard navigation when carousel is focused or hovered
-      document.addEventListener('keydown', e => {
-        if (contactModal.classList.contains('open')) {
-          if (e.key === 'Escape') contactModal.classList.remove('open');
+      /* =========================================
+         KEYBOARD NAVIGATION
+      ========================================= */
+
+      document.addEventListener("keydown", event => {
+        if (modal.classList.contains("open")) {
+          if (event.key === "Escape") {
+            closeModal();
+          }
+
           return;
         }
-        if (e.key === 'ArrowLeft') goTo(currentIndex - 1);
-        if (e.key === 'ArrowRight') goTo(currentIndex + 1);
+
+        const target = event.target;
+
+        if (
+          target instanceof HTMLElement &&
+          (
+            target.isContentEditable ||
+            ["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"]
+              .includes(target.tagName)
+          )
+        ) {
+          return;
+        }
+
+        if (event.key === "ArrowLeft") {
+          goTo(currentIndex - 1);
+        }
+
+        if (event.key === "ArrowRight") {
+          goTo(currentIndex + 1);
+        }
       });
 
+      /* =========================================
+         RESPONSIVE RESIZE
+      ========================================= */
+
       let resizeTimer;
-      window.addEventListener('resize', () => {
+
+      window.addEventListener("resize", () => {
         clearTimeout(resizeTimer);
+
         resizeTimer = setTimeout(() => {
           buildDots();
           updateCarousel();
-        }, 80);
+        }, 100);
       });
+
+      /* =========================================
+         INITIALIZE
+      ========================================= */
 
       buildDots();
       updateCarousel();
+
     })();
   </script>
 </body>
