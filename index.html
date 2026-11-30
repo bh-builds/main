@@ -8,6 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('bh-builds-theme') === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       /* Teal Editorial Palette (Light Theme Default) */
@@ -33,6 +42,7 @@
       --glow-radial: radial-gradient(circle at 50% -10%, rgba(85, 200, 157, 0.22) 0%, rgba(242, 248, 247, 0) 68%);
     }
 
+    html.dark-theme,
     body.dark-theme {
       --bg-base: #15212b;
       --bg-surface: rgba(32, 70, 81, 0.55);
@@ -326,6 +336,7 @@
       box-shadow: 0 4px 14px rgba(36, 112, 116, 0.26);
     }
 
+    html.dark-theme .cta-btn,
     body.dark-theme .cta-btn {
       color: #15212b;
     }
@@ -413,6 +424,7 @@
       box-shadow: 0 8px 20px rgba(36, 112, 116, 0.26);
     }
 
+    html.dark-theme .carousel-btn:hover:not(:disabled),
     body.dark-theme .carousel-btn:hover:not(:disabled) {
       color: #15212b;
     }
@@ -653,6 +665,7 @@
       transform: translateX(3px);
     }
 
+    html.dark-theme .app-card:hover .launch-hint,
     body.dark-theme .app-card:hover .launch-hint {
       color: #15212b;
     }
@@ -1014,7 +1027,7 @@
 
         <div class="carousel-viewport" id="carouselViewport">
           <div class="carousel-track" id="carouselTrack">
-            <!-- App 1: Dashboard TB (Links to https://britaincheese.github.io/DashboardTB/) -->
+            <!-- App 1: Dashboard TB (Links to https://tb-surveillance-me.github.io/DashboardTB/) -->
             <a href="https://tb-surveillance-me.github.io/DashboardTB/" target="_blank" rel="noopener" class="app-card" data-category="health-analytics">
               <div class="card-header">
                 <div class="app-icon-box icon-olive">
@@ -1242,10 +1255,29 @@
       document.getElementById('closeContactModal').addEventListener('click', () => contactModal.classList.remove('open'));
       contactModal.addEventListener('click', e => { if (e.target === contactModal) contactModal.classList.remove('open'); });
 
-      // Sun / Moon Switch Theme Toggle (Light Theme Default)
+      // Sun / Moon Switch Theme Toggle with Pre-Paint localStorage Sync
+      const THEME_STORAGE_KEY = 'bh-builds-theme';
       const themeSwitch = document.getElementById('themeSwitch');
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark-theme', isDark);
+        document.body.classList.toggle('dark-theme', isDark);
+        themeSwitch.checked = isDark;
+      }
+
+      if (document.documentElement.classList.contains('dark-theme')) {
+        applyTheme('dark');
+      }
+
       themeSwitch.addEventListener('change', () => {
-        document.body.classList.toggle('dark-theme', themeSwitch.checked);
+        const nextTheme = themeSwitch.checked ? 'dark' : 'light';
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        } catch (e) {
+          // Ignore storage restrictions
+        }
       });
 
       // Carousel Showcase Logic
