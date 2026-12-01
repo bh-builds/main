@@ -97,11 +97,12 @@
       z-index: 0;
     }
 
-    /* Centered Viewport Shell with Vertical Scroll Support */
+    /* Centered Viewport Shell locked to 100dvh on desktop/tablet */
     .viewport-shell {
       position: relative;
       z-index: 1;
       width: 100%;
+      height: 100dvh;
       min-height: 100dvh;
       max-width: 1420px;
       margin: 0 auto;
@@ -110,7 +111,7 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      gap: clamp(16px, 2.6vh, 26px);
+      gap: clamp(14px, 2.2vh, 24px);
     }
 
     /* Editorial Top Bar */
@@ -121,7 +122,7 @@
       justify-content: space-between;
       gap: 16px;
       flex-shrink: 0;
-      padding-bottom: clamp(4px, 0.8vh, 10px);
+      padding-bottom: clamp(2px, 0.6vh, 8px);
     }
 
     .brand-group {
@@ -310,8 +311,11 @@
       .tgl-02__sw::before,
       .tgl-02__stars,
       .tgl-02__cloud,
-      .carousel-track {
+      .carousel-track,
+      .cookie-banner,
+      .cookie-icon-badge {
         transition: none;
+        animation: none;
       }
     }
 
@@ -379,49 +383,67 @@
     }
 
     /* =========================================================
-       APPS SHOWCASE CAROUSEL (Side-Flanked Navigation Arrows)
+       APPS SHOWCASE CAROUSEL (Floating Inside-Edge Arrows & Viewport-Filling Cards)
        ========================================================= */
     .carousel-section {
       width: 100%;
-      flex: 0 1 auto;
+      flex: 1 1 auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-top: clamp(2px, 0.5vh, 6px);
-      margin-bottom: clamp(4px, 0.8vh, 10px);
+      gap: 10px;
     }
 
     .carousel-stage {
+      position: relative;
       width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
       display: flex;
-      align-items: center;
-      gap: clamp(10px, 1.4vw, 18px);
+      flex-direction: column;
     }
 
     .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 12;
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-highlight);
+      background: var(--bg-surface-hover);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       cursor: pointer;
-      transition: all 0.22s ease;
-      box-shadow: 0 6px 18px rgba(21, 33, 43, 0.08);
+      transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 10px 26px rgba(21, 33, 43, 0.18), 0 2px 6px rgba(21, 33, 43, 0.08);
+    }
+
+    html.dark-theme .carousel-btn,
+    body.dark-theme .carousel-btn {
+      background: rgba(21, 33, 43, 0.88);
+      box-shadow: 0 10px 28px rgba(5, 10, 15, 0.65);
+    }
+
+    #prevSlideBtn {
+      left: 12px;
+    }
+
+    #nextSlideBtn {
+      right: 12px;
     }
 
     .carousel-btn:hover:not(:disabled) {
-      border-color: var(--border-highlight);
+      border-color: var(--accent-olive);
       background: var(--accent-olive);
       color: #ffffff;
-      transform: scale(1.06);
-      box-shadow: 0 8px 20px rgba(36, 112, 116, 0.26);
+      transform: translateY(-50%) scale(1.08);
+      box-shadow: 0 12px 28px rgba(36, 112, 116, 0.34);
     }
 
     html.dark-theme .carousel-btn:hover:not(:disabled),
@@ -430,13 +452,13 @@
     }
 
     .carousel-btn:active:not(:disabled) {
-      transform: scale(0.96);
+      transform: translateY(-50%) scale(0.96);
     }
 
     .carousel-btn:disabled {
-      opacity: 0.36;
-      cursor: not-allowed;
-      box-shadow: none;
+      opacity: 0;
+      pointer-events: none;
+      cursor: default;
     }
 
     .carousel-btn:focus-visible {
@@ -445,16 +467,22 @@
     }
 
     .carousel-viewport {
+      width: 100%;
       flex: 1 1 auto;
-      min-width: 0;
+      min-height: 0;
       overflow: hidden;
       padding: 6px 2px 12px;
+      display: flex;
+      flex-direction: column;
       touch-action: pan-y;
     }
 
     .carousel-track {
       --visible-cards: 3;
       --gap: 20px;
+      flex: 1 1 auto;
+      min-height: 0;
+      height: 100%;
       display: flex;
       align-items: stretch;
       gap: var(--gap);
@@ -470,12 +498,13 @@
     .app-card {
       position: relative;
       flex: 0 0 calc((100% - (var(--gap) * (var(--visible-cards) - 1))) / var(--visible-cards));
+      height: 100%;
       background: var(--bg-surface);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-subtle);
       border-radius: 22px;
-      padding: clamp(16px, 2vh, 22px) clamp(18px, 1.8vw, 24px);
+      padding: clamp(18px, 2.4vh, 26px) clamp(20px, 2vw, 26px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -526,8 +555,8 @@
     }
 
     .app-icon-box {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       display: flex;
       align-items: center;
@@ -547,17 +576,19 @@
     }
 
     .card-body {
-      margin: 13px 0 auto;
-      padding: 2px 0 14px;
+      flex: 1 1 auto;
+      margin: clamp(12px, 1.8vh, 20px) 0;
+      padding: 2px 0;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      gap: 9px;
+      justify-content: center;
+      gap: clamp(10px, 1.4vh, 16px);
+      min-height: 0;
     }
 
     .app-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(17px, 1.4vw, 19.5px);
+      font-size: clamp(18px, 1.5vw, 21px);
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-primary);
@@ -566,9 +597,9 @@
     }
 
     p.app-desc {
-      font-size: clamp(13.5px, 1.05vw, 14.5px);
+      font-size: clamp(14px, 1.1vw, 15.5px);
       color: var(--text-secondary);
-      line-height: 1.5;
+      line-height: 1.58;
       white-space: normal;
       overflow-wrap: break-word;
       display: block;
@@ -578,24 +609,24 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: clamp(8px, 1.1vh, 12px);
       margin-top: 2px;
     }
 
     .app-desc-list li {
-      font-size: clamp(12.5px, 0.98vw, 13.5px);
+      font-size: clamp(13px, 1.02vw, 14.2px);
       color: var(--text-secondary);
-      line-height: 1.42;
+      line-height: 1.48;
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 9px;
     }
 
     .app-desc-list li::before {
-      content: '\25AA';
+      content: 'AA';
       color: var(--accent-olive);
       font-size: 11px;
-      line-height: 1.55;
+      line-height: 1.6;
       flex-shrink: 0;
     }
 
@@ -603,8 +634,8 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 11px;
-      padding-top: 11px;
+      gap: 12px;
+      padding-top: 13px;
       border-top: 1px solid var(--border-subtle);
       flex-shrink: 0;
     }
@@ -613,7 +644,7 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
     }
 
     .tech-tag {
@@ -630,8 +661,8 @@
     /* Action Button Style for launch-hint */
     .launch-hint {
       width: 100%;
-      min-height: 38px;
-      padding: 7px 14px;
+      min-height: 40px;
+      padding: 8px 14px;
       border-radius: 11px;
       border: 1px solid var(--border-highlight);
       background: var(--accent-sage-soft);
@@ -676,7 +707,7 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin-top: 2px;
+      flex-shrink: 0;
     }
 
     .carousel-dots {
@@ -727,12 +758,377 @@
       font-size: 13px;
       color: var(--text-muted);
       flex-shrink: 0;
-      padding-top: clamp(6px, 1vh, 12px);
+      padding-top: clamp(2px, 0.6vh, 8px);
+    }
+
+    .bottombar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .stack-summary {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
+    }
+
+    .cookie-settings-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cookie-settings-trigger:hover {
+      border-color: var(--border-highlight);
+      background: var(--accent-sage-soft);
+      color: var(--accent-olive-deep);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       GOOGLE FONTS NOTO EMOJI COOKIE ICON
+       ========================================================= */
+    .cookie-noto-icon {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+      background: center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20width%3D%22800px%22%20height%3D%22800px%22%20viewBox%3D%220%200%20128%20128%22%20aria-hidden%3D%22true%22%20role%3D%22img%22%20class%3D%22iconify%20iconify--noto%22%20preserveAspectRatio%3D%22xMidYMid%20meet%22%3E%3Cpath%20d%3D%22M15.99%2035.76l-4.26.98s-5.91%209.12-7.2%2018.82c-.81%206.09-.84%2014.04-.28%2018c.57%203.96%202.61%2012.39%205.82%2018.33c3.09%205.72%206.1%207.97%209.39%209.96c1.41.85%202.67%203.76%204.87%205.17c2.06%201.32%204.78%201.58%204.78%201.58s7.52%2011.81%2023.79%2013.86c19.09%202.4%2028.43-6.22%2028.43-6.22s7.64-.02%2014.85-3.11c8.09-3.47%2012.41-10.69%2012.41-10.69s10.13-8.72%2013.34-19.16c2.58-8.38%202.65-24.31.67-31.81s-5.81-13.85-8.85-17.92c-2.42-3.24-29.44-17.6-32.7-18.88c-3.25-1.27-33.52-3.25-34.65-2.4c-1.13.86-30.41%2023.49-30.41%2023.49z%22%20fill%3D%22%23ac5811%22%2F%3E%3CradialGradient%20id%3D%22IconifyId17ecdb2904d178eab6390%22%20cx%3D%2264.164%22%20cy%3D%2257.596%22%20r%3D%2253.202%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%22.507%22%20stop-color%3D%22%23f29f58%22%2F%3E%3Cstop%20offset%3D%22.715%22%20stop-color%3D%22%23f09d56%22%2F%3E%3Cstop%20offset%3D%22.826%22%20stop-color%3D%22%23eb9550%22%2F%3E%3Cstop%20offset%3D%22.914%22%20stop-color%3D%22%23e18745%22%2F%3E%3Cstop%20offset%3D%22.99%22%20stop-color%3D%22%23d47436%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d27133%22%2F%3E%3C%2FradialGradient%3E%3Cpath%20d%3D%22M26.53%2019.75c-7.05%205.74-10.7%208.74-14.36%2015.92S9.69%2052.38%2010.35%2055.9c.65%203.52%201.83%2010.31%202.48%2013.7c.65%203.4%202.38%2011.46%207.17%2016.45c6.71%206.99%2012.79%209.4%2012.79%209.4s4.93%207.64%2016.84%2012.01c15.66%205.74%2022.71-2.61%2028.71-4.83s13.18-2.35%2019.32-6.66c6.13-4.31%2012.92-9.53%2017.36-20.49s3.52-15.79%203.65-18.53c.13-2.74-.26-15.92-5.35-24.01s-11.21-12.95-13.57-14.49C94.53%2015.06%2075.89%206.95%2071.2%206.04c-4.7-.91-21.46.51-28.11%203.25S26.53%2019.75%2026.53%2019.75z%22%20fill%3D%22url(%23IconifyId17ecdb2904d178eab6390)%22%2F%3E%3Cpath%20d%3D%22M56.28%2071.46c-1.11-.35-2.28-2-2.56-5.53c-.39-5.03%203.32-6.42%203.32-6.42s4.42-1.17%207.53-2.28c2.89-1.03%204.97-2.35%204.97-2.35s.28-5.39%202.07-6.98c1.8-1.59%204.97-1.45%208.5-1.04c3.52.41%209.19%202.76%208.36%204.9c-.83%202.14-1.8%204.28-5.18%206.22c-3.38%201.93-5.8%203.73-7.53%205.25c-1.73%201.53-4.9%203.45-10.15%205.39s-7.73%203.34-9.33%202.84z%22%20fill%3D%22%23ffc86e%22%2F%3E%3Cpath%20d%3D%22M26.55%2026.47c-3.32-.68-8.01%206.51-8.88%208.89c-.88%202.38-1.78%208.18-1.88%2010.83c-.13%203.29-.19%206.38%201.19%208.89c1.06%201.94%203.63%203.03%205.94%201.03c2.31-2%206.32-7.48%207.38-8.25s4.16-1.79%202.94-6.83c-.5-2.06-5.57-6.32-5.82-6.9c-.24-.57%201.01-7.27-.87-7.66z%22%20fill%3D%22%23ffc86e%22%2F%3E%3Cpath%20d%3D%22M50.02%2017.44c.13%201.93%201.71%205.02%203.42%206.69c2.56%202.49%2014.3%2010.91%2017.34%2010.43s6.35-5.94%207.32-7.46s2.9-3.66%203.66-4.63c.76-.97%202.76-3.18%201.11-5.39c-1.66-2.21-5.8-3.66-8.56-3.87c-2.76-.21-7.05-2-10.71-1.86c-3.66.14-13.92%201.11-13.58%206.09z%22%20fill%3D%22%23ffc86e%22%2F%3E%3Cpath%20d%3D%22M98.34%2043.19c.23%202.1%203.18%202.56%205.53%204.08s3.94%203.11%205.32%202.69c1.38-.41%203.26-2.62%202.83-6.49c-.55-4.97-3.66-11.33-8.01-11.12c-2.63.13-2.27%204.7-2.27%204.7s-3.54%204.9-3.4%206.14z%22%20fill%3D%22%23ffc86e%22%2F%3E%3Cpath%20d%3D%22M41.47%2030.23s-9.43-.06-9.26.88c.18.94%201%204.04%203.46%204.16c2.46.12%205.63.35%207.15-.12c1.52-.47%205.74-3.87%205.74-5.39s-1.7-3.75-1.7-3.75l-5.39%204.22z%22%20fill%3D%22%23cf701e%22%2F%3E%3Cpath%20d%3D%22M54.94%2047.52s-.11.07-.27.2c-.47.39-1.37%201.3-1.02%202.32c.47%201.35%203.22%203.87%205.92%203.87s4.16-2.52%204.63-4.16c.47-1.64.23-2.64.23-2.64l-9.49.41z%22%20fill%3D%22%23cf701e%22%2F%3E%3Cpath%20d%3D%22M33.91%2055.2s-1.64.59-1.58%201.64c.06%201.05.47%202.99%202.58%205.04c2.13%202.07%205.22%202.64%208.03%201.88c2.81-.76%204.86-2.87%204.63-5.68c-.23-2.81-2.93-4.98-2.93-4.98l-10.73%202.1z%22%20fill%3D%22%23cf701e%22%2F%3E%3Cpath%20d%3D%22M21.78%2070.73s-1.76.41-1.58%201.58s2.17%204.86%205.33%204.45s8.15-4.04%208.15-5.45s-2.52-3.28-2.52-3.28l-9.38%202.7z%22%20fill%3D%22%23cf701e%22%2F%3E%3Cpath%20d%3D%22M43.34%2085.38s-.65%203.78%204.45%205.16c8.5%202.29%209.38-2.87%209.38-2.87l-13.83-2.29z%22%20fill%3D%22%23cf701e%22%2F%3E%3Cpath%20d%3D%22M76.73%2087.13s-2.28%202.28.31%204.07c2.59%201.79%205.54%202.4%208.32%202.09s4.68-2.53%204.68-2.53l-13.31-3.63z%22%20fill%3D%22%23cf701e%22%2F%3E%3Cpath%20d%3D%22M98.01%2061.81s-4.3%202.17-.97%205.92c2.53%202.86%208.32%202.28%2010.69.67c1.55-1.05%202.01-2.91%201.43-3.85c-.59-.94-11.15-2.74-11.15-2.74z%22%20fill%3D%22%23cf701e%22%2F%3E%3Cpath%20d%3D%22M81.37%2036.97s-.23%204.91%206.39%204.75c9.26-.23%208.09-5.98%208.09-5.98l-14.48%201.23z%22%20fill%3D%22%23cf701e%22%2F%3E%3Cpath%20d%3D%22M85.65%2030.82s-4.34%202.7-4.81%203.81c-.47%201.11-1.47%204.63%203.57%204.4c5.04-.23%2010.08-.41%2011.78-2.46c1.7-2.05%201.29-3.93.59-5.45s-4.64-7.27-7.77-7.2c-2.05.04-3.36%206.9-3.36%206.9z%22%20fill%3D%22%23593329%22%2F%3E%3Cpath%20d%3D%22M88.99%2023.9s-2.75-.35-5.16%203.93c-2.4%204.28-3.02%206.83-3.02%206.83s4.89.02%207.82-.33c2.93-.35%204.92-2.17%204.92-2.17s-2.39-7.73-4.56-8.26z%22%20fill%3D%22%23925849%22%2F%3E%3Cpath%20d%3D%22M55.71%2043.89s-2.4-.16-2.58.77c-.18.94.35%203.33%201.17%204.38s3.28%203.4%205.74%202.93c2.46-.47%203.92-2.88%204.33-3.71c.37-.78.77-1.62.07-2.67c-.71-1.06-8.73-1.7-8.73-1.7z%22%20fill%3D%22%23593329%22%2F%3E%3Cpath%20d%3D%22M59.28%2040.14c-2.04-.22-6.96%203.69-6.08%205.03c.98%201.47%201.15.54%203.85%201.89c2.23%201.11%203.2%202.14%204.6%201.96s3.07-2.49%202.78-3.43c-.29-.94-2.39-5.16-5.15-5.45z%22%20fill%3D%22%23925849%22%2F%3E%3Cpath%20d%3D%22M36.19%2024.31l-4.8%203.32s-.18%202.25.82%203.48s1.29%201.99%205.98%201.99s9.08-.64%209.9-3.98c.82-3.34-.62-5.48-1.5-6.71c-.88-1.23-10.4%201.9-10.4%201.9z%22%20fill%3D%22%23593329%22%2F%3E%3Cpath%20d%3D%22M36.25%2019.1c-1.08.46-3.63%203.93-4.22%205.45c-.59%201.52-.72%203.14-.64%203.16c.97.24%206.68.77%209.2.36c2.52-.41%204.57-1.52%205.39-2.99c.65-1.17.6-2.72.6-2.72s-1.71-3.08-4.06-4.02c-2.34-.94-5.86.58-6.27.76z%22%20fill%3D%22%23925949%22%2F%3E%3Cpath%20d%3D%22M32.23%2055.42s-.4.61.36%201.78s2.25%202.57%204.48%203.22c2.23.64%203.81%201.52%205.27%201.35c1.47-.18%204.34-1.35%204.45-5.39c.12-4.04-.7-5.92-2.46-7.68s-3.03-1.46-3.03-1.46l-9.07%208.18z%22%20fill%3D%22%23593329%22%2F%3E%3Cpath%20d%3D%22M32.74%2051.68c-.62%201.04-1.08%204.42-.32%205.18c.76.76%205.33.81%206.53.68c1.21-.13%205.16-1.99%205.22-3.4c.06-1.41-.7-3.28-.7-3.98s.88-2.34-1.52-2.93s-7.93%202.28-9.21%204.45z%22%20fill%3D%22%23925849%22%2F%3E%3Cpath%20d%3D%22M24.82%2066.86s-3.77.93-4.01%202.22c-.23%201.29.31%202.59%201.6%203.82s2.23%202.52%203.22%202.4c1-.12%203.63-2.46%204.45-3.22c.82-.76%201.99-2.11%201.88-3.22s-.59-2.23-1.64-3.11c-1.04-.88-5.5%201.11-5.5%201.11z%22%20fill%3D%22%23593329%22%2F%3E%3Cpath%20d%3D%22M25.76%2063.52c-1.76.04-3.11%202.17-3.69%202.93c-.59.76-1.58%202.58-1.17%202.87c.41.29%202.11.47%202.93%201c.82.53%202.05%201.35%202.99.59c.94-.76%201.76-2.87%202.23-3.57c.47-.7%201.29-1.58%201.29-1.58s-1.77-2.3-4.58-2.24z%22%20fill%3D%22%23925849%22%2F%3E%3Cpath%20d%3D%22M47.27%2077.64c-.35.41-5.33%204.45-5.33%204.45s.18%203.52%201.29%204.34c1.11.82%204.57%201.99%206.8%202.46c2.23.47%206.21%201%207.21.59c1-.41%202.05-2.58%202.11-5.39c.06-2.81-.94-4.91-2.05-6.2c-1.11-1.29-2-1.77-2-1.77l-8.03%201.52z%22%20fill%3D%22%23593329%22%2F%3E%3Cpath%20d%3D%22M53.89%2082.91c.65-.73%201.41-6.8%201.41-6.8s-4.51-3.46-6.39-3.69c-1.88-.23-4.1-.06-4.75.64c-.64.7-3.16%203.22-2.93%204.86s.7%204.16.7%204.16s10.61%202.36%2011.96.83z%22%20fill%3D%22%23925849%22%2F%3E%3Cpath%20d%3D%22M75.75%2085.8s-.57%203.8%203.61%204.52c4.18.71%207.65%201.66%209.46%201.28c1.81-.38%203.61-2.8%203.8-4.56c.19-1.76.29-4.3%200-4.99c-.76-1.83-4.28-6.84-5.99-7.37c-.96-.29-1.87-.13-1.87-.13L75.75%2085.8z%22%20fill%3D%22%23593329%22%2F%3E%3Cpath%20d%3D%22M78.46%2079.14c-1.87%202.07-2.83%205.06-2.73%206.64c.1%201.49%207.19.84%208.03.33c.84-.51%202.67-2.79%202.73-3.55s-.52-3.14-.62-4.61c-.1-1.47-.14-3.47-.95-3.42c-.81.05-3.8%201.67-6.46%204.61z%22%20fill%3D%22%23925849%22%2F%3E%3Cpath%20d%3D%22M102.44%2053.34s1.65.24%203.68%201.46c2.37%201.42%204.85%205.04%204.66%207.99s-2.76%204.28-5.89%204.33s-6.19-.12-6.76-1.74c-.57-1.62%204.31-12.04%204.31-12.04z%22%20fill%3D%22%23593329%22%2F%3E%3Cpath%20d%3D%22M99.94%2054.33c-.49.68-1.76%202.76-2.19%205.42s-.14%205.7.81%206.23c.95.52%206.18-3.99%206.46-4.47c.29-.48-1.67-7.75-2.29-8.08s-2.17.05-2.79.9z%22%20fill%3D%22%23925849%22%2F%3E%3C%2Fsvg%3E");
+    }
+
+    .cookie-settings-trigger .cookie-noto-icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* =========================================================
+       ANIMATED COOKIE CONSENT BANNER
+       ========================================================= */
+    .cookie-banner {
+      position: fixed;
+      right: clamp(14px, 2.2vw, 28px);
+      bottom: clamp(14px, 2.2vw, 28px);
+      z-index: 45;
+      width: min(410px, calc(100vw - 28px));
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px) saturate(1.25);
+      -webkit-backdrop-filter: blur(20px) saturate(1.25);
+      border: 1px solid var(--border-highlight);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: 0 22px 48px -12px rgba(21, 33, 43, 0.24), 0 4px 14px rgba(36, 112, 116, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, 32px, 0) scale(0.95);
+      transition:
+        transform 0.56s cubic-bezier(0.22, 1.25, 0.36, 1),
+        opacity 0.42s ease,
+        visibility 0.42s ease,
+        background-color 0.35s ease,
+        border-color 0.35s ease;
+    }
+
+    html.dark-theme .cookie-banner,
+    body.dark-theme .cookie-banner {
+      background: rgba(23, 39, 49, 0.92);
+      box-shadow: 0 24px 54px -10px rgba(5, 11, 16, 0.72), 0 0 0 1px rgba(85, 200, 157, 0.14);
+    }
+
+    .cookie-banner.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .cookie-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 22px;
+      right: 22px;
+      height: 3px;
+      border-radius: 0 0 6px 6px;
+      background: linear-gradient(90deg, var(--accent-olive), var(--accent-sage), var(--accent-sand));
+    }
+
+    .cookie-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cookie-title-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    /* Standalone Noto Emoji Cookie (No Box / No Border) */
+    .cookie-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      padding: 0;
+      filter: drop-shadow(0 4px 8px rgba(21, 33, 43, 0.16));
+      animation: cookieFloat 3.4s ease-in-out infinite;
+    }
+
+    .cookie-icon-badge .cookie-noto-icon {
+      width: 35px;
+      height: 35px;
+    }
+
+    @keyframes cookieFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-2.5px) rotate(-6deg); }
+    }
+
+    .cookie-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cookie-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .cookie-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--accent-olive);
+      letter-spacing: 0.01em;
+    }
+
+    .cookie-dismiss-x {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .cookie-dismiss-x:hover {
+      border-color: var(--border-highlight);
+      color: var(--text-primary);
+      background: var(--accent-sage-soft);
+    }
+
+    .cookie-body {
+      font-size: 13.2px;
+      line-height: 1.52;
+      color: var(--text-secondary);
+    }
+
+    /* Expandable Preferences Drawer */
+    .cookie-prefs-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cookie-banner.is-expanded .cookie-prefs-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .cookie-prefs-inner {
+      overflow: hidden;
+    }
+
+    .cookie-prefs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+      padding-bottom: 4px;
+    }
+
+    .cookie-pref-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--accent-sage-soft);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cookie-pref-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cookie-pref-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .cookie-pref-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .cookie-pref-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      color: var(--accent-olive-deep);
+      border: 1px solid var(--border-highlight);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cookie-toggle {
+      position: relative;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .cookie-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .cookie-toggle-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--border-subtle);
+      border: 1px solid var(--border-highlight);
+      cursor: pointer;
+      transition: background-color 0.25s ease;
+    }
+
+    .cookie-toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 2px;
+      top: 2px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s cubic-bezier(0.3, 1.3, 0.4, 1);
+    }
+
+    .cookie-toggle input:checked + .cookie-toggle-slider {
+      background: var(--accent-olive);
+    }
+
+    .cookie-toggle input:checked + .cookie-toggle-slider::before {
+      transform: translateX(16px);
+    }
+
+    .cookie-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cookie-btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .cookie-btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0 11px;
+    }
+
+    .cookie-btn-ghost:hover {
+      border-color: var(--border-highlight);
+      background: var(--accent-sage-soft);
+      color: var(--text-primary);
+    }
+
+    .cookie-btn-secondary {
+      flex: 1 1 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-highlight);
+      color: var(--accent-olive-deep);
+    }
+
+    .cookie-btn-secondary:hover {
+      background: var(--accent-sage-soft);
+      transform: translateY(-1px);
+    }
+
+    .cookie-btn-primary {
+      flex: 1.25 1 auto;
+      background: var(--accent-olive);
+      border: 1px solid var(--accent-olive);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(36, 112, 116, 0.26);
+    }
+
+    html.dark-theme .cookie-btn-primary,
+    body.dark-theme .cookie-btn-primary {
+      color: #15212b;
+    }
+
+    .cookie-btn-primary:hover {
+      background: var(--accent-olive-deep);
+      border-color: var(--accent-olive-deep);
+      transform: translateY(-1px);
     }
 
     /* Contact Modal */
@@ -833,7 +1229,7 @@
     }
 
     .modal-features li::before {
-      content: '\25AA';
+      content: 'AA';
       color: var(--accent-olive);
       font-weight: 700;
       flex-shrink: 0;
@@ -882,13 +1278,15 @@
        ========================================================= */
     @media (max-width: 640px) {
       .viewport-shell {
-        padding: 16px 10px 24px;
+        height: auto;
+        min-height: 100dvh;
+        padding: 16px 12px 24px;
         gap: 16px;
         justify-content: flex-start;
       }
 
       .topbar {
-        padding: 0 4px 4px;
+        padding: 0 2px 4px;
         flex-wrap: wrap;
         gap: 12px;
       }
@@ -916,13 +1314,17 @@
         flex: 1;
       }
 
-      .carousel-stage {
-        gap: 6px;
+      .carousel-btn {
+        width: 36px;
+        height: 36px;
       }
 
-      .carousel-btn {
-        width: 34px;
-        height: 34px;
+      #prevSlideBtn {
+        left: 8px;
+      }
+
+      #nextSlideBtn {
+        right: 8px;
       }
 
       .carousel-btn svg {
@@ -933,11 +1335,19 @@
       .carousel-track {
         --visible-cards: 1;
         --gap: 12px;
+        height: auto;
       }
 
       .app-card {
-        padding: 16px 15px;
+        height: auto;
+        padding: 18px 16px;
         border-radius: 18px;
+      }
+
+      .card-body {
+        justify-content: flex-start;
+        margin: 14px 0;
+        gap: 10px;
       }
 
       .app-title {
@@ -966,6 +1376,24 @@
       .stack-summary {
         font-size: 11px;
         line-height: 1.4;
+      }
+
+      .cookie-banner {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+        width: auto;
+        padding: 16px;
+        border-radius: 18px;
+      }
+
+      .cookie-actions {
+        gap: 6px;
+      }
+
+      .cookie-btn {
+        font-size: 12px;
+        padding: 0 10px;
       }
 
       .modal-card {
@@ -1203,9 +1631,71 @@
     <!-- Bottom Bar -->
     <footer class="bottombar">
       <span>Internal Transformation, Executive Dashboard, Compliance and Audit Tools</span>
-      <span class="stack-summary">UI/UX Design • HTML/JS • Google Apps Script • Google Sheets</span>
+      <div class="bottombar-right">
+        <span class="stack-summary">UI/UX Design • HTML/JS • Google Apps Script • Google Sheets</span>
+        <button type="button" class="cookie-settings-trigger" id="reopenCookieBanner" aria-label="Cookie preferences">
+          <span class="cookie-noto-icon" aria-hidden="true"></span>
+          <span>Cookies</span>
+        </button>
+      </div>
     </footer>
   </main>
+
+  <!-- Animated Cookie Consent Banner -->
+  <aside class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie Preferences" aria-live="polite">
+    <div class="cookie-header">
+      <div class="cookie-title-group">
+        <span class="cookie-icon-badge" aria-hidden="true">
+          <span class="cookie-noto-icon"></span>
+        </span>
+        <div class="cookie-title-wrap">
+          <h2 class="cookie-title">Browser Storage &amp; Cookies</h2>
+          <span class="cookie-subtitle">Zero-bloat • Local theme &amp; UX telemetry</span>
+        </div>
+      </div>
+      <button type="button" class="cookie-dismiss-x" id="cookieCloseBtn" aria-label="Dismiss cookie notice">✕</button>
+    </div>
+
+    <p class="cookie-body">
+      This portfolio uses lightweight local storage to remember your light/dark theme preference and keep interactive previews fast.
+    </p>
+
+    <div class="cookie-prefs-panel" id="cookiePrefsPanel">
+      <div class="cookie-prefs-inner">
+        <div class="cookie-prefs-list">
+          <div class="cookie-pref-item">
+            <div class="cookie-pref-info">
+              <span class="cookie-pref-name">Essential &amp; Theme State</span>
+              <span class="cookie-pref-desc">Stores light/dark mode choice and UI session state.</span>
+            </div>
+            <span class="cookie-pref-pill">Always On</span>
+          </div>
+          <div class="cookie-pref-item">
+            <div class="cookie-pref-info">
+              <span class="cookie-pref-name">Portfolio Insights</span>
+              <span class="cookie-pref-desc">Anonymous interaction metrics to improve app demos.</span>
+            </div>
+            <label class="cookie-toggle" aria-label="Toggle Portfolio Insights">
+              <input type="checkbox" id="analyticsCookieToggle" checked>
+              <span class="cookie-toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn cookie-btn-ghost" id="cookieCustomizeBtn" aria-expanded="false" aria-controls="cookiePrefsPanel">
+        Customize
+      </button>
+      <button type="button" class="cookie-btn cookie-btn-secondary" id="cookieEssentialBtn">
+        Essential Only
+      </button>
+      <button type="button" class="cookie-btn cookie-btn-primary" id="cookieAcceptBtn">
+        Accept All
+      </button>
+    </div>
+  </aside>
 
   <!-- Contact Modal -->
   <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
@@ -1278,6 +1768,73 @@
         } catch (e) {
           // Ignore storage restrictions
         }
+      });
+
+      // Animated Cookie Consent Banner Logic
+      const COOKIE_CONSENT_KEY = 'bh-builds-cookie-consent';
+      const cookieBanner = document.getElementById('cookieBanner');
+      const cookieCustomizeBtn = document.getElementById('cookieCustomizeBtn');
+      const cookieEssentialBtn = document.getElementById('cookieEssentialBtn');
+      const cookieAcceptBtn = document.getElementById('cookieAcceptBtn');
+      const cookieCloseBtn = document.getElementById('cookieCloseBtn');
+      const reopenCookieBtn = document.getElementById('reopenCookieBanner');
+      const analyticsToggle = document.getElementById('analyticsCookieToggle');
+
+      function showCookieBanner() {
+        requestAnimationFrame(() => {
+          cookieBanner.classList.add('is-visible');
+        });
+      }
+
+      function hideCookieBanner(consentPayload) {
+        cookieBanner.classList.remove('is-visible');
+        if (consentPayload) {
+          try {
+            localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(consentPayload));
+          } catch (e) {}
+        }
+      }
+
+      let savedConsent = null;
+      try {
+        savedConsent = JSON.parse(localStorage.getItem(COOKIE_CONSENT_KEY));
+      } catch (e) {}
+
+      if (!savedConsent) {
+        setTimeout(showCookieBanner, 550);
+      } else if (typeof savedConsent.analytics === 'boolean') {
+        analyticsToggle.checked = savedConsent.analytics;
+      }
+
+      cookieCustomizeBtn.addEventListener('click', () => {
+        const expanded = cookieBanner.classList.toggle('is-expanded');
+        cookieCustomizeBtn.setAttribute('aria-expanded', String(expanded));
+        cookieCustomizeBtn.textContent = expanded ? 'Hide Options' : 'Customize';
+        if (expanded) {
+          cookieAcceptBtn.textContent = 'Save Preferences';
+        } else {
+          cookieAcceptBtn.textContent = 'Accept All';
+        }
+      });
+
+      cookieEssentialBtn.addEventListener('click', () => {
+        analyticsToggle.checked = false;
+        hideCookieBanner({ essential: true, analytics: false, timestamp: Date.now() });
+      });
+
+      cookieAcceptBtn.addEventListener('click', () => {
+        const isExpanded = cookieBanner.classList.contains('is-expanded');
+        const allowAnalytics = isExpanded ? analyticsToggle.checked : true;
+        analyticsToggle.checked = allowAnalytics;
+        hideCookieBanner({ essential: true, analytics: allowAnalytics, timestamp: Date.now() });
+      });
+
+      cookieCloseBtn.addEventListener('click', () => {
+        hideCookieBanner(null);
+      });
+
+      reopenCookieBtn.addEventListener('click', () => {
+        showCookieBanner();
       });
 
       // Carousel Showcase Logic
