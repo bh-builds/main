@@ -104,9 +104,9 @@
       width: 100%;
       height: 100dvh;
       min-height: 100dvh;
-      max-width: 1420px;
+      max-width: 1460px;
       margin: 0 auto;
-      padding: clamp(18px, 3vh, 34px) clamp(16px, 2.5vw, 36px);
+      padding: clamp(18px, 3vh, 34px) clamp(14px, 2.2vw, 32px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -383,7 +383,7 @@
     }
 
     /* =========================================================
-       APPS SHOWCASE CAROUSEL (Floating Inside-Edge Arrows & Viewport-Filling Cards)
+       APPS SHOWCASE CAROUSEL (Outside Flanking Arrows & Viewport-Filling Cards)
        ========================================================= */
     .carousel-section {
       width: 100%;
@@ -395,19 +395,17 @@
     }
 
     .carousel-stage {
-      position: relative;
       width: 100%;
       flex: 1 1 auto;
       min-height: 0;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(10px, 1.4vw, 18px);
     }
 
     .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 12;
+      flex-shrink: 0;
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -421,29 +419,21 @@
       justify-content: center;
       cursor: pointer;
       transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-      box-shadow: 0 10px 26px rgba(21, 33, 43, 0.18), 0 2px 6px rgba(21, 33, 43, 0.08);
+      box-shadow: 0 10px 26px rgba(21, 33, 43, 0.14), 0 2px 6px rgba(21, 33, 43, 0.06);
     }
 
     html.dark-theme .carousel-btn,
     body.dark-theme .carousel-btn {
-      background: rgba(21, 33, 43, 0.88);
-      box-shadow: 0 10px 28px rgba(5, 10, 15, 0.65);
-    }
-
-    #prevSlideBtn {
-      left: 12px;
-    }
-
-    #nextSlideBtn {
-      right: 12px;
+      background: rgba(32, 70, 81, 0.72);
+      box-shadow: 0 10px 28px rgba(5, 10, 15, 0.55);
     }
 
     .carousel-btn:hover:not(:disabled) {
       border-color: var(--accent-olive);
       background: var(--accent-olive);
       color: #ffffff;
-      transform: translateY(-50%) scale(1.08);
-      box-shadow: 0 12px 28px rgba(36, 112, 116, 0.34);
+      transform: scale(1.06);
+      box-shadow: 0 12px 28px rgba(36, 112, 116, 0.32);
     }
 
     html.dark-theme .carousel-btn:hover:not(:disabled),
@@ -452,13 +442,13 @@
     }
 
     .carousel-btn:active:not(:disabled) {
-      transform: translateY(-50%) scale(0.96);
+      transform: scale(0.96);
     }
 
     .carousel-btn:disabled {
-      opacity: 0;
-      pointer-events: none;
-      cursor: default;
+      opacity: 0.32;
+      cursor: not-allowed;
+      box-shadow: none;
     }
 
     .carousel-btn:focus-visible {
@@ -467,8 +457,9 @@
     }
 
     .carousel-viewport {
-      width: 100%;
       flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
       min-height: 0;
       overflow: hidden;
       padding: 6px 2px 12px;
@@ -623,10 +614,11 @@
     }
 
     .app-desc-list li::before {
-      content: 'AA';
+      content: '✓';
       color: var(--accent-olive);
-      font-size: 11px;
-      line-height: 1.6;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
       flex-shrink: 0;
     }
 
@@ -1229,7 +1221,7 @@
     }
 
     .modal-features li::before {
-      content: 'AA';
+      content: '✓';
       color: var(--accent-olive);
       font-weight: 700;
       flex-shrink: 0;
@@ -1256,6 +1248,10 @@
        TABLET BREAKPOINT (641px - 1080px) -> 2 Visible Cards
        ========================================================= */
     @media (max-width: 1080px) {
+      .carousel-stage {
+        gap: 12px;
+      }
+
       .carousel-track {
         --visible-cards: 2;
         --gap: 16px;
@@ -1280,13 +1276,13 @@
       .viewport-shell {
         height: auto;
         min-height: 100dvh;
-        padding: 16px 12px 24px;
+        padding: 16px 10px 24px;
         gap: 16px;
         justify-content: flex-start;
       }
 
       .topbar {
-        padding: 0 2px 4px;
+        padding: 0 4px 4px;
         flex-wrap: wrap;
         gap: 12px;
       }
@@ -1314,22 +1310,22 @@
         flex: 1;
       }
 
+      .carousel-stage {
+        gap: 8px;
+      }
+
       .carousel-btn {
-        width: 36px;
-        height: 36px;
-      }
-
-      #prevSlideBtn {
-        left: 8px;
-      }
-
-      #nextSlideBtn {
-        right: 8px;
+        width: 34px;
+        height: 34px;
       }
 
       .carousel-btn svg {
         width: 16px;
         height: 16px;
+      }
+
+      .carousel-viewport {
+        height: auto;
       }
 
       .carousel-track {
@@ -1709,7 +1705,7 @@
         <li>Intuitive Executive &amp; Operational Dashboard UI/UX</li>
         <li>Custom Google Sheets &amp; Apps Script Web Applications</li>
         <li>Compliance and Audit Tools</li>
-        <li>Geofenced &amp; biometrics enabled utility </li>
+        <li>Geofenced &amp; biometrics enabled utility</li>
       </ul>
       <div class="modal-actions">
         <a href="https://github.com/bh-builds" target="_blank" rel="noopener" class="cta-btn">Message via GitHub</a>
