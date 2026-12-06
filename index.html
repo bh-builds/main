@@ -217,6 +217,7 @@
       color: var(--accent-olive-deep);
       border: 1px solid var(--border-highlight);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .pulse-dot {
@@ -1321,7 +1322,19 @@
 
       .header-left {
         width: 100%;
+        flex-wrap: wrap;
         justify-content: space-between;
+        row-gap: 8px;
+        column-gap: 10px;
+      }
+
+      .brand-lockup {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .brand-subtitle {
+        white-space: normal;
       }
 
       .header-actions {
