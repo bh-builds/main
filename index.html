@@ -7,25 +7,29 @@
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     (function () {
       try {
         if (localStorage.getItem('bh-builds-theme') === 'dark') {
-          document.documentElement.classList.add('dark-theme');
+          document.documentElement.classList.add('dark', 'dark-theme');
         }
       } catch (e) {}
     })();
   </script>
   <style>
     :root {
-      /* Refined Warm-Teal Editorial Palette (Light Theme Default) */
+      /* Warm-Teal Editorial Palette (Preserved from index_2.html) */
       --bg-base: #f4f8f7;
-      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-surface-subtle: rgba(244, 248, 247, 0.72);
       --bg-surface-hover: #ffffff;
-      --border-subtle: rgba(24, 58, 68, 0.11);
+      --header-glass: rgba(255, 255, 255, 0.94);
+
+      --border-subtle: rgba(24, 58, 68, 0.12);
+      --border-strong: rgba(24, 58, 68, 0.22);
       --border-highlight: rgba(32, 108, 112, 0.42);
-      --inner-highlight: rgba(255, 255, 255, 0.9);
+      --focus-ring: rgba(33, 110, 115, 0.18);
 
       --text-primary: #13222c;
       --text-secondary: #264c57;
@@ -36,29 +40,34 @@
       --accent-olive-deep: #184e53;
       --accent-sage: #2e9b8c;
       --accent-sage-soft: rgba(46, 155, 140, 0.11);
+      --accent-sage-soft-hover: rgba(46, 155, 140, 0.18);
       --accent-warm: #e69d45;
 
-      --shadow-card:
-        0 10px 28px -8px rgba(19, 34, 44, 0.08),
-        0 2px 6px -1px rgba(19, 34, 44, 0.04),
-        inset 0 1px 0 var(--inner-highlight);
-      --shadow-card-hover:
-        0 22px 44px -12px rgba(24, 78, 83, 0.16),
-        0 4px 12px -2px rgba(19, 34, 44, 0.05),
-        inset 0 1px 0 #ffffff;
-      --glow-radial:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(76, 194, 156, 0.20) 0%, rgba(244, 248, 247, 0) 70%),
-        radial-gradient(circle at 90% 90%, rgba(46, 155, 140, 0.08) 0%, transparent 50%);
+      /* Geometry & Typeface Scale from style.css */
+      --radius-sm: 8px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --shadow-card: 0 4px 16px -6px rgba(19, 34, 44, 0.07);
+      --shadow-card-hover: 0 12px 28px -8px rgba(24, 78, 83, 0.14);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(76, 194, 156, 0.16) 0%, rgba(244, 248, 247, 0) 70%);
     }
 
+    html.dark,
     html.dark-theme,
     body.dark-theme {
       --bg-base: #111c24;
-      --bg-surface: rgba(25, 53, 64, 0.56);
-      --bg-surface-hover: rgba(31, 65, 78, 0.86);
-      --border-subtle: rgba(94, 212, 168, 0.14);
+      --bg-surface: rgba(25, 53, 64, 0.62);
+      --bg-surface-subtle: rgba(17, 28, 36, 0.72);
+      --bg-surface-hover: rgba(31, 65, 78, 0.88);
+      --header-glass: rgba(17, 28, 36, 0.92);
+
+      --border-subtle: rgba(94, 212, 168, 0.15);
+      --border-strong: rgba(94, 212, 168, 0.28);
       --border-highlight: rgba(94, 212, 168, 0.46);
-      --inner-highlight: rgba(255, 255, 255, 0.06);
+      --focus-ring: rgba(88, 204, 159, 0.22);
 
       --text-primary: #eef9f6;
       --text-secondary: #bce2d8;
@@ -68,142 +77,142 @@
       --accent-olive-deep: #8ef5b8;
       --accent-sage: #34a696;
       --accent-sage-soft: rgba(88, 204, 159, 0.14);
+      --accent-sage-soft-hover: rgba(88, 204, 159, 0.22);
       --accent-warm: #f3b562;
 
-      --shadow-card:
-        0 14px 34px -8px rgba(6, 12, 17, 0.52),
-        inset 0 1px 0 var(--inner-highlight);
-      --shadow-card-hover:
-        0 24px 48px -10px rgba(4, 9, 14, 0.72),
-        inset 0 1px 0 rgba(142, 245, 184, 0.14);
-      --glow-radial:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(33, 110, 115, 0.34) 0%, rgba(17, 28, 36, 0) 70%),
-        radial-gradient(circle at 85% 95%, rgba(88, 204, 159, 0.08) 0%, transparent 50%);
+      --shadow-card: 0 8px 24px -8px rgba(6, 12, 17, 0.45);
+      --shadow-card-hover: 0 16px 34px -8px rgba(4, 9, 14, 0.65);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(33, 110, 115, 0.28) 0%, rgba(17, 28, 36, 0) 70%);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html, body {
       width: 100%;
       min-height: 100dvh;
-      overflow-x: hidden !important;
-      overflow-y: auto !important;
+      overflow-x: clip;
+      overflow-y: auto;
       background-color: var(--bg-base);
       background-image: var(--glow-radial);
       background-attachment: fixed;
       color: var(--text-primary);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      -webkit-tap-highlight-color: transparent;
-      transition: background-color 0.38s ease, color 0.38s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    /* Subtle architectural dot grid */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: radial-gradient(var(--border-subtle) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.35));
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.35));
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Centered Viewport Shell */
-    .viewport-shell {
-      position: relative;
-      z-index: 1;
+    /* ==========================================================================
+       Sticky Top Header Shell (style.css Navigation Pattern)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
       width: 100%;
-      height: 100dvh;
-      min-height: 100dvh;
+      background: var(--header-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 2px solid var(--accent-olive);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .header-inner {
       max-width: 1440px;
       margin: 0 auto;
-      padding: clamp(18px, 2.8vh, 32px) clamp(16px, 2.5vw, 36px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      gap: clamp(12px, 1.8vh, 20px);
-    }
-
-    /* =========================================================
-       TOP HEADER BAR
-       ========================================================= */
-    .topbar {
-      width: 100%;
+      padding: 0 24px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-shrink: 0;
     }
 
-    .brand-group {
+    .header-left {
       display: flex;
       align-items: center;
       gap: 14px;
       min-width: 0;
     }
 
-    .avatar-ring {
-      position: relative;
-      width: 50px;
-      height: 50px;
-      border-radius: 16px;
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
       flex-shrink: 0;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .avatar-ring:hover {
-      transform: translateY(-2px) rotate(-2deg);
-    }
-
-    .brand-icon {
-      width: 100%;
-      height: 100%;
-      border-radius: 16px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-info {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
       min-width: 0;
     }
 
-    .brand-title-row {
-      display: flex;
+    .avatar-ring {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      justify-content: center;
+      transition: transform 0.15s ease;
     }
 
-    .brand-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(18px, 2vw, 22px);
+    .brand-lockup:hover .avatar-ring {
+      transform: scale(1.04);
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 17.5px;
       font-weight: 800;
       letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.05;
       white-space: nowrap;
+    }
+
+    .brand-subtitle {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-strong);
+      flex-shrink: 0;
     }
 
     .availability-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
       background: var(--accent-sage-soft);
       color: var(--accent-olive-deep);
       border: 1px solid var(--border-highlight);
@@ -211,11 +220,11 @@
     }
 
     .pulse-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--accent-olive);
-      box-shadow: 0 0 8px var(--accent-olive);
+      box-shadow: 0 0 6px var(--accent-olive);
       animation: pulse 2.4s infinite;
     }
 
@@ -224,143 +233,73 @@
       50% { opacity: 0.45; transform: scale(0.82); }
     }
 
-    .role-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .role-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 2px;
-      background: var(--accent-sage);
-      display: inline-block;
-    }
-
-    .topbar-actions {
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    /* Sun / Moon Morph Toggle Switch */
-    .tgl-02__scene {
-      --day: #55c89d;
-      --night: #204651;
-      position: relative;
+    /* Segmented Sun / Moon Theme Toggle (from style.css) */
+    .theme-toggle-group {
       display: inline-flex;
       align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-subtle);
       flex-shrink: 0;
     }
 
-    .tgl-02__sw {
-      appearance: none;
-      -webkit-appearance: none;
-      display: block;
-      width: 68px;
-      height: 36px;
-      border-radius: 20px;
-      border: 1px solid var(--border-subtle);
-      background: linear-gradient(var(--day), #8df9a2);
-      position: relative;
-      cursor: pointer;
-      transition: background 0.45s ease, border-color 0.35s ease;
-      box-shadow: inset 0 2px 5px rgba(21, 33, 43, 0.18);
-    }
-
-    .tgl-02__sw:checked {
-      background: linear-gradient(var(--night), #111c24);
-      border-color: rgba(88, 204, 159, 0.38);
-    }
-
-    .tgl-02__sw::before {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 4px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: transparent;
-      box-shadow: inset 0 0 0 14px #ffd54f, 0 0 12px rgba(255, 200, 60, 0.75);
-      transition: transform 0.45s cubic-bezier(0.3, 1.2, 0.4, 1), box-shadow 0.45s ease;
-      z-index: 1;
-    }
-
-    .tgl-02__sw:checked::before {
-      transform: translateX(30px);
-      box-shadow: inset -8px -4px 0 1px #eefaf6, 0 0 10px rgba(141, 249, 162, 0.45);
-    }
-
-    .tgl-02__stars {
-      position: absolute;
-      top: 9px;
-      left: 12px;
-      width: 2px;
-      height: 2px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 10px 4px 0 #fff, 4px 14px 0 0 #8df9a2, 16px 16px 0 #fff, 24px 7px 0 0 #8df9a2;
-      opacity: 0;
-      transition: opacity 0.45s ease;
-      pointer-events: none;
-    }
-
-    .tgl-02__sw:checked ~ .tgl-02__stars {
-      opacity: 0.95;
-    }
-
-    .tgl-02__cloud {
-      position: absolute;
-      top: 19px;
-      right: 12px;
-      width: 18px;
-      height: 7px;
-      border-radius: 8px;
-      background: #fff;
-      box-shadow: -7px -4px 0 -1px #fff, 6px -3px 0 -2px #fff;
-      opacity: 0.95;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-      pointer-events: none;
-    }
-
-    .tgl-02__sw:checked ~ .tgl-02__cloud {
-      opacity: 0;
-      transform: translateX(8px);
-    }
-
-    .tgl-02__sw:focus-visible {
-      outline: 3px solid var(--accent-olive);
-      outline-offset: 3px;
-    }
-
-    .cta-btn {
-      height: 42px;
-      padding: 0 18px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: var(--accent-olive);
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
+    .theme-toggle-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      white-space: nowrap;
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(33, 110, 115, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      padding: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
+    .theme-toggle-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .theme-toggle-btn.is-active {
+      background: var(--bg-surface-hover);
+      color: var(--accent-olive-deep);
+      box-shadow: 0 1px 2px rgba(19, 34, 44, 0.08);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: var(--accent-olive);
+      color: #ffffff;
+      border: 1px solid var(--accent-olive);
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    html.dark .cta-btn,
     html.dark-theme .cta-btn,
     body.dark-theme .cta-btn {
       color: #111c24;
@@ -368,69 +307,77 @@
 
     .cta-btn:hover {
       background: var(--accent-olive-deep);
-      transform: translateY(-1.5px);
-      box-shadow: 0 8px 20px rgba(33, 110, 115, 0.32);
+      border-color: var(--accent-olive-deep);
     }
 
     .cta-btn:active {
-      transform: translateY(0) scale(0.98);
+      transform: scale(0.98);
     }
 
-    /* Official WhatsApp Button Styling */
+    /* Official WhatsApp Button (style.css 8px radius & 12px button scale) */
     .whatsapp-btn {
-      height: 42px;
-      padding: 0 18px;
-      border-radius: 12px;
-      border: none;
-      background: #25D366;
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
+      padding: 7px 14px;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #25D366;
+      background: #25D366;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+      transition: all 0.15s ease;
       white-space: nowrap;
       text-decoration: none;
-      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.30);
     }
 
     .whatsapp-btn:hover {
       background: #1ebe5d;
-      transform: translateY(-1.5px);
-      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.40);
+      border-color: #1ebe5d;
     }
 
     .whatsapp-btn:active {
       transform: scale(0.98);
     }
 
-    /* =========================================================
-       WELCOMING EDITORIAL SUB-HEADER
-       ========================================================= */
+    /* ==========================================================================
+       Main Page Workspace Shell (style.css 1440px Canvas)
+       ========================================================================== */
+    .page-shell {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 28px;
+      min-height: calc(100dvh - 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Welcoming Intro Card (style.css 12px card geometry) */
     .welcome-strip {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 10px 16px;
-      border-radius: 14px;
+      padding: 12px 18px;
+      border-radius: var(--radius-lg);
       background: var(--bg-surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-subtle);
-      box-shadow: 0 4px 16px -6px rgba(19, 34, 44, 0.05);
+      box-shadow: var(--shadow-card);
       flex-shrink: 0;
     }
 
     .welcome-text {
-      font-size: clamp(13.5px, 1.05vw, 14.5px);
+      font-size: 13px;
       color: var(--text-secondary);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .welcome-text strong {
@@ -439,25 +386,30 @@
     }
 
     .welcome-hint {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
       color: var(--text-muted);
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    /* =========================================================
-       APPS SHOWCASE CAROUSEL
-       ========================================================= */
+    /* ==========================================================================
+       Apps Showcase Carousel (style.css Single-Elevation 12px Cards)
+       ========================================================================== */
     .carousel-section {
       width: 100%;
       flex: 1 1 auto;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .carousel-stage {
@@ -467,54 +419,43 @@
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: clamp(10px, 1.4vw, 18px);
+      gap: 14px;
     }
 
     .carousel-btn {
       flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--border-highlight);
-      background: var(--bg-surface-hover);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: var(--text-primary);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-      box-shadow: 0 8px 22px rgba(19, 34, 44, 0.10), 0 2px 5px rgba(19, 34, 44, 0.05);
-    }
-
-    html.dark-theme .carousel-btn,
-    body.dark-theme .carousel-btn {
-      background: rgba(25, 53, 64, 0.78);
-      box-shadow: 0 10px 26px rgba(5, 10, 15, 0.5);
+      transition: all 0.15s ease;
     }
 
     .carousel-btn:hover:not(:disabled) {
       border-color: var(--accent-olive);
       background: var(--accent-olive);
       color: #ffffff;
-      transform: scale(1.06);
-      box-shadow: 0 12px 26px rgba(33, 110, 115, 0.28);
     }
 
+    html.dark .carousel-btn:hover:not(:disabled),
     html.dark-theme .carousel-btn:hover:not(:disabled),
     body.dark-theme .carousel-btn:hover:not(:disabled) {
       color: #111c24;
     }
 
     .carousel-btn:active:not(:disabled) {
-      transform: scale(0.95);
+      transform: scale(0.96);
     }
 
     .carousel-btn:disabled {
-      opacity: 0.30;
+      opacity: 0.35;
       cursor: not-allowed;
-      box-shadow: none;
     }
 
     .carousel-btn:focus-visible {
@@ -528,7 +469,7 @@
       height: 100%;
       min-height: 0;
       overflow: hidden;
-      padding: 6px 4px 14px;
+      padding: 4px 2px 8px;
       display: flex;
       flex-direction: column;
       touch-action: pan-y;
@@ -536,14 +477,14 @@
 
     .carousel-track {
       --visible-cards: 3;
-      --gap: 20px;
+      --gap: 14px;
       flex: 1 1 auto;
       min-height: 0;
       height: 100%;
       display: flex;
       align-items: stretch;
       gap: var(--gap);
-      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
@@ -557,11 +498,10 @@
       flex: 0 0 calc((100% - (var(--gap) * (var(--visible-cards) - 1))) / var(--visible-cards));
       height: 100%;
       background: var(--bg-surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: clamp(20px, 2.4vh, 26px) clamp(20px, 2vw, 26px);
+      border-top: 2px solid var(--accent-olive);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -571,25 +511,11 @@
       cursor: pointer;
       user-select: none;
       box-shadow: var(--shadow-card);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.26s ease, box-shadow 0.28s ease, background-color 0.26s ease;
-    }
-
-    /* Subtle top gradient accent bar on hover */
-    .app-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 22px;
-      right: 22px;
-      height: 3px;
-      border-radius: 0 0 6px 6px;
-      background: linear-gradient(90deg, var(--accent-olive), var(--accent-sage));
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
     .app-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-2px);
       border-color: var(--border-highlight);
       background: var(--bg-surface-hover);
       box-shadow: var(--shadow-card-hover);
@@ -597,10 +523,6 @@
 
     .app-card:active {
       transform: scale(0.99);
-    }
-
-    .app-card:hover::before {
-      opacity: 1;
     }
 
     .card-header {
@@ -618,25 +540,23 @@
       min-width: 0;
     }
 
+    /* KPI Icon Box Geometry from style.css (38x38, radius 10px) */
     .app-icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: flex;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+      background: var(--accent-sage-soft);
+      color: var(--accent-olive-deep);
+      border: 1px solid var(--border-highlight);
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
     .app-card:hover .app-icon-box {
-      transform: scale(1.06);
-    }
-
-    .icon-olive {
-      background: var(--accent-sage-soft);
-      color: var(--accent-olive);
-      border: 1px solid rgba(33, 110, 115, 0.22);
+      transform: scale(1.04);
     }
 
     .title-stack {
@@ -647,68 +567,67 @@
     }
 
     .card-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--accent-sage);
+      color: var(--text-muted);
     }
 
     .app-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(18px, 1.45vw, 20.5px);
+      font-family: var(--font-sans);
+      font-size: 17px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
       color: var(--text-primary);
-      line-height: 1.22;
+      line-height: 1.25;
       min-width: 0;
     }
 
     .card-body {
       flex: 1 1 auto;
-      margin: clamp(12px, 1.6vh, 18px) 0;
-      padding: 2px 0;
+      margin: 14px 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: clamp(10px, 1.3vh, 15px);
+      gap: 12px;
       min-height: 0;
     }
 
     p.app-desc {
-      font-size: clamp(13.8px, 1.05vw, 15px);
+      font-size: 13px;
       color: var(--text-secondary);
-      line-height: 1.56;
+      line-height: 1.55;
       white-space: normal;
       overflow-wrap: break-word;
       display: block;
     }
 
+    /* Feature Bullet List (No checkmarks — clean vertical accent indicator) */
     .app-desc-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: clamp(7px, 1vh, 11px);
-      margin-top: 2px;
+      gap: 8px;
     }
 
     .app-desc-list li {
-      font-size: clamp(12.8px, 0.98vw, 13.8px);
+      position: relative;
+      padding-left: 12px;
+      font-size: 12px;
       color: var(--text-secondary);
-      line-height: 1.46;
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
+      line-height: 1.45;
     }
 
     .app-desc-list li::before {
-      content: '✓';
-      color: var(--accent-olive);
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1.45;
-      flex-shrink: 0;
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.45em;
+      width: 5px;
+      height: 5px;
+      border-radius: 1.5px;
+      background: var(--accent-sage);
     }
 
     .card-footer {
@@ -716,7 +635,7 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 12px;
-      padding-top: 13px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
       flex-shrink: 0;
     }
@@ -729,55 +648,53 @@
     }
 
     .tech-tag {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 500;
-      padding: 3px 8.5px;
-      border-radius: 7px;
-      background: var(--accent-sage-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-surface-subtle);
       color: var(--text-secondary);
       border: 1px solid var(--border-subtle);
       white-space: nowrap;
     }
 
-    /* Action Button Style for launch-hint */
+    /* Action Button Style (style.css 8px radius & 36px height) */
     .launch-hint {
       width: 100%;
-      min-height: 40px;
-      padding: 8px 14px;
-      border-radius: 11px;
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-highlight);
       background: var(--accent-sage-soft);
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13.5px;
-      font-weight: 700;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
       color: var(--accent-olive-deep);
-      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .launch-arrow {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
-      line-height: 1;
-      transition: transform 0.22s ease;
+      transition: transform 0.15s ease;
     }
 
     .app-card:hover .launch-hint {
       background: var(--accent-olive);
       border-color: var(--accent-olive);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(33, 110, 115, 0.22);
     }
 
     .app-card:hover .launch-arrow {
       transform: translateX(3px);
     }
 
+    html.dark .app-card:hover .launch-hint,
     html.dark-theme .app-card:hover .launch-hint,
     body.dark-theme .app-card:hover .launch-hint {
       color: #111c24;
@@ -788,7 +705,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
@@ -796,18 +713,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .carousel-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
+      width: 8px;
+      height: 8px;
+      border-radius: 4px;
       border: none;
-      background: var(--border-subtle);
+      background: var(--border-strong);
       cursor: pointer;
       padding: 0;
-      transition: width 0.28s ease, background-color 0.28s ease;
+      transition: width 0.2s ease, background-color 0.2s ease;
     }
 
     .carousel-dot:hover {
@@ -815,16 +732,16 @@
     }
 
     .carousel-dot.active {
-      width: 28px;
+      width: 24px;
       background: var(--accent-olive);
     }
 
     .carousel-counter {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 2px 10px;
-      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
       background: var(--bg-surface);
       color: var(--text-muted);
       border: 1px solid var(--border-subtle);
@@ -837,10 +754,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
       flex-shrink: 0;
-      padding-top: clamp(2px, 0.5vh, 6px);
     }
 
     .bottombar-right {
@@ -852,8 +770,8 @@
     }
 
     .stack-summary {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
     }
 
     .cookie-settings-trigger {
@@ -861,27 +779,27 @@
       align-items: center;
       gap: 6px;
       padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
+      min-height: 28px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       color: var(--text-secondary);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
+      font-family: inherit;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      transition: all 0.15s ease;
     }
 
     .cookie-settings-trigger:hover {
       border-color: var(--border-highlight);
       background: var(--accent-sage-soft);
       color: var(--accent-olive-deep);
-      transform: translateY(-1px);
     }
 
-    /* =========================================================
+    /* ==========================================================================
        GOOGLE FONTS NOTO EMOJI COOKIE ICON
-       ========================================================= */
+       ========================================================================== */
     .cookie-noto-icon {
       display: inline-block;
       width: 1em;
@@ -895,59 +813,41 @@
       height: 14px;
     }
 
-    /* =========================================================
-       ANIMATED COOKIE CONSENT BANNER
-       ========================================================= */
+    /* ==========================================================================
+       ANIMATED COOKIE CONSENT BANNER (style.css 12px Card & 8px Button Shape)
+       ========================================================================== */
     .cookie-banner {
       position: fixed;
-      right: clamp(14px, 2.2vw, 28px);
-      bottom: clamp(14px, 2.2vw, 28px);
+      right: 24px;
+      bottom: 24px;
       z-index: 45;
-      width: min(410px, calc(100vw - 28px));
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(20px) saturate(1.25);
-      -webkit-backdrop-filter: blur(20px) saturate(1.25);
+      width: min(400px, calc(100vw - 32px));
+      background: var(--header-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-highlight);
-      border-radius: 22px;
-      padding: 18px 20px;
-      box-shadow: 0 22px 48px -12px rgba(19, 34, 44, 0.22), 0 4px 14px rgba(33, 110, 115, 0.12);
+      border-top: 2px solid var(--accent-olive);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: 0 20px 44px -12px rgba(19, 34, 44, 0.24);
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate3d(0, 32px, 0) scale(0.95);
+      transform: translate3d(0, 24px, 0);
       transition:
-        transform 0.56s cubic-bezier(0.22, 1.25, 0.36, 1),
-        opacity 0.42s ease,
-        visibility 0.42s ease,
-        background-color 0.35s ease,
-        border-color 0.35s ease;
-    }
-
-    html.dark-theme .cookie-banner,
-    body.dark-theme .cookie-banner {
-      background: rgba(21, 38, 48, 0.93);
-      box-shadow: 0 24px 54px -10px rgba(5, 11, 16, 0.72), 0 0 0 1px rgba(88, 204, 159, 0.14);
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.28s ease,
+        visibility 0.28s ease;
     }
 
     .cookie-banner.is-visible {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-
-    .cookie-banner::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 22px;
-      right: 22px;
-      height: 3px;
-      border-radius: 0 0 6px 6px;
-      background: linear-gradient(90deg, var(--accent-olive), var(--accent-sage), var(--accent-warm));
+      transform: translate3d(0, 0, 0);
     }
 
     .cookie-header {
@@ -960,7 +860,7 @@
     .cookie-title-group {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
     }
 
@@ -969,18 +869,11 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      filter: drop-shadow(0 4px 8px rgba(19, 34, 44, 0.16));
-      animation: cookieFloat 3.4s ease-in-out infinite;
     }
 
     .cookie-icon-badge .cookie-noto-icon {
-      width: 34px;
-      height: 34px;
-    }
-
-    @keyframes cookieFloat {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-2.5px) rotate(-6deg); }
+      width: 28px;
+      height: 28px;
     }
 
     .cookie-title-wrap {
@@ -990,45 +883,44 @@
     }
 
     .cookie-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
       color: var(--text-primary);
       line-height: 1.2;
     }
 
     .cookie-subtitle {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 10.5px;
-      color: var(--accent-olive);
-      letter-spacing: 0.01em;
+      color: var(--accent-olive-deep);
     }
 
     .cookie-dismiss-x {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: transparent;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
       color: var(--text-muted);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
     }
 
     .cookie-dismiss-x:hover {
       border-color: var(--border-highlight);
-      color: var(--text-primary);
+      color: var(--accent-olive-deep);
       background: var(--accent-sage-soft);
     }
 
     .cookie-body {
-      font-size: 13.2px;
-      line-height: 1.52;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: var(--text-secondary);
     }
 
@@ -1036,7 +928,7 @@
     .cookie-prefs-panel {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: grid-template-rows 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .cookie-banner.is-expanded .cookie-prefs-panel {
@@ -1060,8 +952,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
       background: var(--accent-sage-soft);
       border: 1px solid var(--border-subtle);
     }
@@ -1073,24 +965,23 @@
     }
 
     .cookie-pref-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-primary);
     }
 
     .cookie-pref-desc {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
       line-height: 1.35;
     }
 
     .cookie-pref-pill {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 10.5px;
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 999px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
       background: var(--bg-surface);
       color: var(--accent-olive-deep);
       border: 1px solid var(--border-highlight);
@@ -1100,8 +991,8 @@
 
     .cookie-toggle {
       position: relative;
-      width: 38px;
-      height: 22px;
+      width: 36px;
+      height: 20px;
       flex-shrink: 0;
     }
 
@@ -1114,32 +1005,33 @@
     .cookie-toggle-slider {
       position: absolute;
       inset: 0;
-      border-radius: 999px;
-      background: var(--border-subtle);
-      border: 1px solid var(--border-highlight);
+      border-radius: 6px;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-strong);
       cursor: pointer;
-      transition: background-color 0.25s ease;
+      transition: background-color 0.2s ease;
     }
 
     .cookie-toggle-slider::before {
       content: '';
       position: absolute;
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       left: 2px;
       top: 2px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-      transition: transform 0.25s cubic-bezier(0.3, 1.3, 0.4, 1);
+      border-radius: 4px;
+      background: var(--text-muted);
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .cookie-toggle input:checked + .cookie-toggle-slider {
       background: var(--accent-olive);
+      border-color: var(--accent-olive);
     }
 
     .cookie-toggle input:checked + .cookie-toggle-slider::before {
       transform: translateX(16px);
+      background: #ffffff;
     }
 
     .cookie-actions {
@@ -1150,44 +1042,45 @@
     }
 
     .cookie-btn {
-      height: 36px;
-      padding: 0 13px;
-      border-radius: 10px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12.5px;
-      font-weight: 700;
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
       white-space: nowrap;
     }
 
     .cookie-btn-ghost {
       background: transparent;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-strong);
       color: var(--text-secondary);
-      padding: 0 11px;
+      padding: 6px 10px;
     }
 
     .cookie-btn-ghost:hover {
       border-color: var(--border-highlight);
       background: var(--accent-sage-soft);
-      color: var(--text-primary);
+      color: var(--accent-olive-deep);
     }
 
     .cookie-btn-secondary {
       flex: 1 1 auto;
       background: var(--bg-surface);
-      border: 1px solid var(--border-highlight);
-      color: var(--accent-olive-deep);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
     }
 
     .cookie-btn-secondary:hover {
       background: var(--accent-sage-soft);
-      transform: translateY(-1px);
+      border-color: var(--border-highlight);
+      color: var(--accent-olive-deep);
     }
 
     .cookie-btn-primary {
@@ -1195,9 +1088,9 @@
       background: var(--accent-olive);
       border: 1px solid var(--accent-olive);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(33, 110, 115, 0.24);
     }
 
+    html.dark .cookie-btn-primary,
     html.dark-theme .cookie-btn-primary,
     body.dark-theme .cookie-btn-primary {
       color: #111c24;
@@ -1206,101 +1099,117 @@
     .cookie-btn-primary:hover {
       background: var(--accent-olive-deep);
       border-color: var(--accent-olive-deep);
-      transform: translateY(-1px);
     }
 
-    /* =========================================================
-       CONTACT MODAL
-       ========================================================= */
+    /* ==========================================================================
+       CONTACT MODAL (style.css Modal Shell Pattern)
+       ========================================================================== */
+    html:has(.modal-backdrop.open),
+    body:has(.modal-backdrop.open) {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 28, 36, 0.62);
-      backdrop-filter: blur(8px);
+      background: rgba(17, 28, 36, 0.58);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 100;
       overflow-y: auto;
     }
 
     .modal-backdrop.open {
       display: flex;
-      animation: fadeIn 0.22s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
     }
 
     .modal-card {
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       background: var(--bg-base);
-      border: 1px solid var(--border-highlight);
-      border-radius: 24px;
-      padding: 26px;
-      box-shadow: 0 28px 60px rgba(17, 28, 36, 0.30);
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--accent-olive);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 48px -12px rgba(17, 28, 36, 0.35);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      overflow: hidden;
       margin: auto;
+      animation: modalFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .modal-top {
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--bg-surface-subtle);
     }
 
     .modal-heading-wrap {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
     .modal-kicker {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-olive);
+      letter-spacing: 0.05em;
+      color: var(--accent-olive-deep);
     }
 
     .modal-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      line-height: 1.3;
     }
 
     .modal-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
-      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
     }
 
     .modal-close:hover {
-      color: var(--text-primary);
-      border-color: var(--border-highlight);
       background: var(--accent-sage-soft);
+      color: var(--accent-olive-deep);
+      border-color: var(--border-highlight);
+    }
+
+    .modal-body {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .modal-desc {
-      font-size: 14.5px;
+      font-size: 13px;
       line-height: 1.55;
       color: var(--text-secondary);
     }
@@ -1309,131 +1218,124 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       background: var(--bg-surface);
-      padding: 15px 16px;
-      border-radius: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle);
     }
 
     .modal-features li {
-      font-size: 13.5px;
+      position: relative;
+      padding-left: 14px;
+      font-size: 12.5px;
       color: var(--text-primary);
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      line-height: 1.42;
+      line-height: 1.45;
     }
 
     .modal-features li::before {
-      content: '✓';
-      color: var(--accent-olive);
-      font-weight: 800;
-      flex-shrink: 0;
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.45em;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--accent-olive);
     }
 
-    .modal-actions {
+    .modal-footer {
+      padding: 12px 22px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface-subtle);
       display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
       align-items: center;
-      gap: 10px;
-      margin-top: 4px;
+      gap: 8px;
       width: 100%;
     }
 
-    .modal-actions .cta-btn,
-    .modal-actions .whatsapp-btn {
+    .modal-footer .cta-btn,
+    .modal-footer .whatsapp-btn {
       flex: 1 1 0;
       min-width: 0;
-      padding: 0 14px;
+    }
+
+    .ui-icon {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .tgl-02__sw,
-      .tgl-02__sw::before,
-      .tgl-02__stars,
-      .tgl-02__cloud,
-      .carousel-track,
-      .cookie-banner,
-      .cookie-icon-badge,
-      .app-card {
-        transition: none;
-        animation: none;
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
 
-    /* =========================================================
-       TABLET BREAKPOINT (641px - 1080px) -> 2 Visible Cards
-       ========================================================= */
-    @media (max-width: 1080px) {
+    /* ==========================================================================
+       TABLET BREAKPOINT (<= 991px) -> 2 Visible Cards (style.css Breakpoint)
+       ========================================================================== */
+    @media (max-width: 991px) {
+      .header-inner {
+        padding: 10px 16px;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header-divider,
       .welcome-hint {
         display: none;
       }
 
+      .page-shell {
+        padding: 16px;
+        min-height: auto;
+      }
+
       .carousel-stage {
-        gap: 12px;
+        gap: 10px;
       }
 
       .carousel-track {
         --visible-cards: 2;
-        --gap: 16px;
-      }
-
-      .carousel-btn {
-        width: 40px;
-        height: 40px;
+        --gap: 12px;
       }
 
       .bottombar {
         flex-direction: column;
         text-align: center;
-        gap: 6px;
+        gap: 8px;
       }
     }
 
-    /* =========================================================
-       MOBILE BREAKPOINT (<= 640px) -> 1 Visible Card & Touch-Friendly
-       ========================================================= */
-    @media (max-width: 640px) {
-      .viewport-shell {
-        height: auto;
-        min-height: 100dvh;
-        padding: 16px 12px 24px;
-        gap: 14px;
-        justify-content: flex-start;
-      }
-
-      .topbar {
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      .brand-group {
-        width: 100%;
-        gap: 12px;
-      }
-
-      .avatar-ring {
-        width: 46px;
-        height: 46px;
-      }
-
-      .brand-name {
-        font-size: 19px;
-      }
-
-      .topbar-actions {
-        width: 100%;
-        justify-content: flex-end;
-      }
-
-      .topbar-actions .cta-btn {
-        flex: 1;
-      }
-
-      .welcome-strip {
+    /* ==========================================================================
+       MOBILE BREAKPOINT (<= 768px / <= 599px) -> 1 Visible Card (style.css)
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .header-inner {
         padding: 10px 12px;
+      }
+
+      .header-left {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .header-actions .cta-btn {
+        flex: 1 1 auto;
+      }
+
+      .page-shell {
+        padding: 12px;
+        gap: 12px;
       }
 
       .carousel-stage {
@@ -1443,11 +1345,6 @@
       .carousel-btn {
         width: 34px;
         height: 34px;
-      }
-
-      .carousel-btn svg {
-        width: 16px;
-        height: 16px;
       }
 
       .carousel-viewport {
@@ -1462,42 +1359,36 @@
 
       .app-card {
         height: auto;
-        padding: 18px 16px;
-        border-radius: 18px;
+        padding: 16px;
       }
 
-      .card-body {
-        justify-content: flex-start;
-        margin: 14px 0;
-        gap: 10px;
+      .modal-backdrop {
+        padding: 0;
+        align-items: flex-end;
       }
 
-      .app-title {
-        font-size: 18px;
+      .modal-card {
+        max-width: 100%;
+        max-height: 90vh;
+        border-radius: 14px 14px 0 0;
+        animation: modalSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      p.app-desc {
-        font-size: 14px;
-        line-height: 1.5;
+      @keyframes modalSlideUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
       }
 
-      .app-desc-list li {
-        font-size: 13px;
-        line-height: 1.45;
+      .modal-header {
+        padding: 14px 16px;
       }
 
-      .bottombar {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        font-size: 12.5px;
-        gap: 6px;
-        padding: 6px 4px 0;
+      .modal-body {
+        padding: 14px 16px;
       }
 
-      .stack-summary {
-        font-size: 11px;
-        line-height: 1.4;
+      .modal-footer {
+        padding: 12px 16px 18px;
       }
 
       .cookie-banner {
@@ -1505,68 +1396,62 @@
         left: 12px;
         bottom: 12px;
         width: auto;
-        padding: 16px;
-        border-radius: 18px;
-      }
-
-      .cookie-actions {
-        gap: 6px;
-      }
-
-      .cookie-btn {
-        font-size: 12px;
-        padding: 0 10px;
-      }
-
-      .modal-card {
-        padding: 20px 18px;
-        border-radius: 20px;
-      }
-
-      .modal-actions {
-        gap: 8px;
-      }
-
-      .modal-actions .cta-btn,
-      .modal-actions .whatsapp-btn {
-        font-size: 13px;
-        padding: 0 10px;
+        padding: 14px 16px;
       }
     }
   </style>
 </head>
 <body>
-  <main class="viewport-shell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand-group">
-        <div class="avatar-ring">
-          <img src="./man.png" alt="Budi Hermawan" class="brand-icon">
-        </div>
-        <div class="brand-info">
-          <div class="brand-title-row">
-            <h1 class="brand-name">Budi Hermawan</h1>
-            <span class="availability-pill"><span class="pulse-dot"></span>Open for Projects</span>
+  <!-- Sticky Top Header (style.css Navigation Pattern) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#" class="brand-lockup" aria-label="Budi Hermawan Home">
+          <div class="avatar-ring">
+            <img src="./man.png" alt="Budi Hermawan" class="brand-logo">
           </div>
-          <span class="role-badge"><span class="role-dot"></span>Human-centered UI/UX &amp; lightweight web apps</span>
-        </div>
+          <div class="brand-text">
+            <span class="brand-title">Budi Hermawan</span>
+            <span class="brand-subtitle">Human-centered UI/UX &amp; lightweight web apps</span>
+          </div>
+        </a>
+        <div class="header-divider" aria-hidden="true"></div>
+        <span class="availability-pill"><span class="pulse-dot"></span>Open for Projects</span>
       </div>
 
-      <div class="topbar-actions">
-        <label class="tgl-02__scene" for="themeSwitch" title="Toggle Light / Dark Theme">
-          <input type="checkbox" id="themeSwitch" class="tgl-02__sw" role="switch" aria-label="Toggle Dark Mode">
-          <span class="tgl-02__stars" aria-hidden="true"></span>
-          <span class="tgl-02__cloud" aria-hidden="true"></span>
-        </label>
+      <div class="header-actions">
+        <div class="theme-toggle-group" role="group" aria-label="Theme Switcher">
+          <button type="button" class="theme-toggle-btn is-active" id="lightThemeBtn" title="Light Mode" aria-label="Light Mode">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="12" y1="2" x2="12" y2="4"></line>
+              <line x1="12" y1="20" x2="12" y2="22"></line>
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+              <line x1="2" y1="12" x2="4" y2="12"></line>
+              <line x1="20" y1="12" x2="22" y2="12"></line>
+              <line x1="6.34" y1="17.66" x2="4.93" y2="19.07"></line>
+              <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"></line>
+            </svg>
+          </button>
+          <button type="button" class="theme-toggle-btn" id="darkThemeBtn" title="Dark Mode" aria-label="Dark Mode">
+            <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+
         <button type="button" class="cta-btn" id="openContactBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
           </svg>
           <span>Say Hello</span>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
+  <main class="page-shell">
     <!-- Warm Intro Strip -->
     <div class="welcome-strip">
       <p class="welcome-text">
@@ -1579,7 +1464,7 @@
     <section class="carousel-section" aria-label="Featured Web Applications">
       <div class="carousel-stage">
         <button type="button" class="carousel-btn" id="prevSlideBtn" aria-label="Previous applications">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </button>
@@ -1590,8 +1475,8 @@
             <a href="https://tb-surveillance-me.github.io/DashboardTB/" target="_blank" rel="noopener" class="app-card" data-category="health-analytics">
               <div class="card-header">
                 <div class="card-title-cluster">
-                  <div class="app-icon-box icon-olive">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <div class="app-icon-box">
+                    <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
                       <line x1="8" y1="2" x2="8" y2="18"></line>
                       <line x1="16" y1="6" x2="16" y2="22"></line>
@@ -1618,7 +1503,12 @@
                 </div>
                 <span class="launch-hint">
                   <span>Explore Dashboard</span>
-                  <span class="launch-arrow">→</span>
+                  <span class="launch-arrow">
+                    <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
                 </span>
               </div>
             </a>
@@ -1627,8 +1517,8 @@
             <a href="https://bh-builds.github.io/geoattend-v0.2/" target="_blank" rel="noopener" class="app-card" data-category="field">
               <div class="card-header">
                 <div class="card-title-cluster">
-                  <div class="app-icon-box icon-olive">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <div class="app-icon-box">
+                    <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                       <circle cx="12" cy="10" r="3"></circle>
                     </svg>
@@ -1654,7 +1544,12 @@
                 </div>
                 <span class="launch-hint">
                   <span>Launch Live App</span>
-                  <span class="launch-arrow">→</span>
+                  <span class="launch-arrow">
+                    <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
                 </span>
               </div>
             </a>
@@ -1663,8 +1558,8 @@
             <a href="https://bh-builds.github.io/mongrc/" target="_blank" rel="noopener" class="app-card" data-category="governance">
               <div class="card-header">
                 <div class="card-title-cluster">
-                  <div class="app-icon-box icon-olive">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <div class="app-icon-box">
+                    <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                     </svg>
                   </div>
@@ -1689,7 +1584,12 @@
                 </div>
                 <span class="launch-hint">
                   <span>Explore Dashboard</span>
-                  <span class="launch-arrow">→</span>
+                  <span class="launch-arrow">
+                    <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
                 </span>
               </div>
             </a>
@@ -1698,8 +1598,8 @@
             <a href="https://bh-builds.github.io/monperjadin/" target="_blank" rel="noopener" class="app-card" data-category="dashboard">
               <div class="card-header">
                 <div class="card-title-cluster">
-                  <div class="app-icon-box icon-olive">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <div class="app-icon-box">
+                    <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                       <line x1="16" y1="2" x2="16" y2="6"></line>
                       <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -1727,7 +1627,12 @@
                 </div>
                 <span class="launch-hint">
                   <span>View Live App</span>
-                  <span class="launch-arrow">→</span>
+                  <span class="launch-arrow">
+                    <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
                 </span>
               </div>
             </a>
@@ -1736,8 +1641,8 @@
             <article class="app-card contact-trigger" data-category="dashboard" role="button" tabindex="0">
               <div class="card-header">
                 <div class="card-title-cluster">
-                  <div class="app-icon-box icon-olive">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <div class="app-icon-box">
+                    <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                       <circle cx="9" cy="7" r="4"></circle>
                       <polyline points="16 11 18 13 22 9"></polyline>
@@ -1764,7 +1669,12 @@
                 </div>
                 <span class="launch-hint">
                   <span>Request Demo</span>
-                  <span class="launch-arrow">→</span>
+                  <span class="launch-arrow">
+                    <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
                 </span>
               </div>
             </article>
@@ -1772,7 +1682,7 @@
         </div>
 
         <button type="button" class="carousel-btn" id="nextSlideBtn" aria-label="Next applications">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </button>
@@ -1809,7 +1719,12 @@
           <span class="cookie-subtitle">Zero-bloat • Local theme &amp; UX telemetry</span>
         </div>
       </div>
-      <button type="button" class="cookie-dismiss-x" id="cookieCloseBtn" aria-label="Dismiss cookie notice">✕</button>
+      <button type="button" class="cookie-dismiss-x" id="cookieCloseBtn" aria-label="Dismiss cookie notice">
+        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
     </div>
 
     <p class="cookie-body">
@@ -1853,27 +1768,34 @@
     </div>
   </aside>
 
-  <!-- Contact Modal -->
+  <!-- Contact Modal (style.css Modal Shell Pattern) -->
   <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
     <div class="modal-card">
-      <div class="modal-top">
+      <div class="modal-header">
         <div class="modal-heading-wrap">
           <span class="modal-kicker">Start a Conversation</span>
           <h3 class="modal-title" id="contactModalTitle">Let’s Design &amp; Build Together</h3>
         </div>
-        <button type="button" class="modal-close" id="closeContactModal" aria-label="Close contact modal">✕</button>
+        <button type="button" class="modal-close" id="closeContactModal" aria-label="Close contact modal">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
-      <p class="modal-desc">Looking for human-centered UI/UX design paired with clean, low-maintenance web dashboards or internal tools? Reach out anytime—happy to chat about your idea:</p>
-      <ul class="modal-features">
-        <li>Intuitive Executive &amp; Operational Dashboard UI/UX</li>
-        <li>Custom Google Sheets &amp; Apps Script Web Applications</li>
-        <li>Compliance, Governance &amp; Audit Tools</li>
-        <li>Geofenced &amp; Biometrics-Enabled Field Utilities</li>
-      </ul>
-      <div class="modal-actions">
+      <div class="modal-body">
+        <p class="modal-desc">Looking for human-centered UI/UX design paired with clean, low-maintenance web dashboards or internal tools? Reach out anytime—happy to chat about your idea:</p>
+        <ul class="modal-features">
+          <li>Intuitive Executive &amp; Operational Dashboard UI/UX</li>
+          <li>Custom Google Sheets &amp; Apps Script Web Applications</li>
+          <li>Compliance, Governance &amp; Audit Tools</li>
+          <li>Geofenced &amp; Biometrics-Enabled Field Utilities</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
         <a href="https://github.com/bh-builds" target="_blank" rel="noopener" class="cta-btn">Message via GitHub</a>
         <a href="https://wa.me/6281383126759?text=Hi%20Budi%2C%20I%20saw%20your%20portfolio%E2%80%94let%27s%20work%20together%21%20I%27d%20love%20to%20discuss%20a%20project%20with%20you." target="_blank" rel="noopener" class="whatsapp-btn" aria-label="Chat on WhatsApp +6281383126759">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
           </svg>
           <span>WhatsApp</span>
@@ -1904,27 +1826,36 @@
       document.getElementById('closeContactModal').addEventListener('click', () => contactModal.classList.remove('open'));
       contactModal.addEventListener('click', e => { if (e.target === contactModal) contactModal.classList.remove('open'); });
 
-      // Sun / Moon Switch Theme Toggle with Pre-Paint localStorage Sync
+      // Segmented Sun / Moon Switch Theme Toggle (style.css Pattern)
       const THEME_STORAGE_KEY = 'bh-builds-theme';
-      const themeSwitch = document.getElementById('themeSwitch');
+      const lightThemeBtn = document.getElementById('lightThemeBtn');
+      const darkThemeBtn = document.getElementById('darkThemeBtn');
 
       function applyTheme(theme) {
         const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
         document.documentElement.classList.toggle('dark-theme', isDark);
         document.body.classList.toggle('dark-theme', isDark);
-        themeSwitch.checked = isDark;
+        lightThemeBtn.classList.toggle('is-active', !isDark);
+        darkThemeBtn.classList.toggle('is-active', isDark);
+        lightThemeBtn.setAttribute('aria-pressed', String(!isDark));
+        darkThemeBtn.setAttribute('aria-pressed', String(isDark));
       }
 
-      if (document.documentElement.classList.contains('dark-theme')) {
+      if (document.documentElement.classList.contains('dark') || document.documentElement.classList.contains('dark-theme')) {
         applyTheme('dark');
+      } else {
+        applyTheme('light');
       }
 
-      themeSwitch.addEventListener('change', () => {
-        const nextTheme = themeSwitch.checked ? 'dark' : 'light';
-        applyTheme(nextTheme);
-        try {
-          localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-        } catch (e) {}
+      lightThemeBtn.addEventListener('click', () => {
+        applyTheme('light');
+        try { localStorage.setItem(THEME_STORAGE_KEY, 'light'); } catch (e) {}
+      });
+
+      darkThemeBtn.addEventListener('click', () => {
+        applyTheme('dark');
+        try { localStorage.setItem(THEME_STORAGE_KEY, 'dark'); } catch (e) {}
       });
 
       // Animated Cookie Consent Banner Logic
