@@ -109,8 +109,6 @@
     }
     html.dark[data-palette="emerald"],
     html.dark-theme[data-palette="emerald"],
-    html.dark[data-palette="emerald"] body,
-    html.dark-theme[data-palette="emerald"] body,
     body.dark-theme[data-palette="emerald"] {
       --bg-base: #0f1d18;
       --bg-surface: rgba(22, 52, 42, 0.64);
@@ -148,8 +146,6 @@
     }
     html.dark[data-palette="cobalt"],
     html.dark-theme[data-palette="cobalt"],
-    html.dark[data-palette="cobalt"] body,
-    html.dark-theme[data-palette="cobalt"] body,
     body.dark-theme[data-palette="cobalt"] {
       --bg-base: #0f1824;
       --bg-surface: rgba(23, 44, 70, 0.64);
@@ -187,8 +183,6 @@
     }
     html.dark[data-palette="indigo"],
     html.dark-theme[data-palette="indigo"],
-    html.dark[data-palette="indigo"] body,
-    html.dark-theme[data-palette="indigo"] body,
     body.dark-theme[data-palette="indigo"] {
       --bg-base: #121424;
       --bg-surface: rgba(31, 36, 68, 0.64);
@@ -226,8 +220,6 @@
     }
     html.dark[data-palette="plum"],
     html.dark-theme[data-palette="plum"],
-    html.dark[data-palette="plum"] body,
-    html.dark-theme[data-palette="plum"] body,
     body.dark-theme[data-palette="plum"] {
       --bg-base: #181222;
       --bg-surface: rgba(44, 31, 64, 0.64);
@@ -265,8 +257,6 @@
     }
     html.dark[data-palette="crimson"],
     html.dark-theme[data-palette="crimson"],
-    html.dark[data-palette="crimson"] body,
-    html.dark-theme[data-palette="crimson"] body,
     body.dark-theme[data-palette="crimson"] {
       --bg-base: #1f1217;
       --bg-surface: rgba(58, 28, 39, 0.64);
@@ -304,8 +294,6 @@
     }
     html.dark[data-palette="terracotta"],
     html.dark-theme[data-palette="terracotta"],
-    html.dark[data-palette="terracotta"] body,
-    html.dark-theme[data-palette="terracotta"] body,
     body.dark-theme[data-palette="terracotta"] {
       --bg-base: #1f1511;
       --bg-surface: rgba(58, 35, 25, 0.64);
@@ -343,8 +331,6 @@
     }
     html.dark[data-palette="ochre"],
     html.dark-theme[data-palette="ochre"],
-    html.dark[data-palette="ochre"] body,
-    html.dark-theme[data-palette="ochre"] body,
     body.dark-theme[data-palette="ochre"] {
       --bg-base: #1c1810;
       --bg-surface: rgba(52, 43, 24, 0.64);
@@ -382,8 +368,6 @@
     }
     html.dark[data-palette="graphite"],
     html.dark-theme[data-palette="graphite"],
-    html.dark[data-palette="graphite"] body,
-    html.dark-theme[data-palette="graphite"] body,
     body.dark-theme[data-palette="graphite"] {
       --bg-base: #121719;
       --bg-surface: rgba(32, 42, 46, 0.66);
@@ -783,7 +767,7 @@
     html.dark .cta-btn,
     html.dark-theme .cta-btn,
     body.dark-theme .cta-btn {
-      color: #0b0f13;
+      color: #111c24;
     }
 
     .cta-btn:hover {
@@ -927,7 +911,7 @@
     html.dark .carousel-btn:hover:not(:disabled),
     html.dark-theme .carousel-btn:hover:not(:disabled),
     body.dark-theme .carousel-btn:hover:not(:disabled) {
-      color: #0b0f13;
+      color: #111c24;
     }
 
     .carousel-btn:active:not(:disabled) {
@@ -1177,7 +1161,7 @@
     html.dark .app-card:hover .launch-hint,
     html.dark-theme .app-card:hover .launch-hint,
     body.dark-theme .app-card:hover .launch-hint {
-      color: #0b0f13;
+      color: #111c24;
     }
 
     /* Pagination Dots & Slide Counter */
@@ -1573,7 +1557,7 @@
     html.dark .cookie-btn-primary,
     html.dark-theme .cookie-btn-primary,
     body.dark-theme .cookie-btn-primary {
-      color: #0b0f13;
+      color: #111c24;
     }
 
     .cookie-btn-primary:hover {
@@ -2394,10 +2378,6 @@
         darkThemeBtn.classList.toggle('is-active', isDark);
         lightThemeBtn.setAttribute('aria-pressed', String(!isDark));
         darkThemeBtn.setAttribute('aria-pressed', String(isDark));
-        if (typeof applyPalette === 'function') {
-          const currentPalette = document.documentElement.getAttribute('data-palette') || 'teal';
-          applyPalette(currentPalette);
-        }
       }
 
       if (document.documentElement.classList.contains('dark') || document.documentElement.classList.contains('dark-theme')) {
@@ -2473,10 +2453,8 @@
         const chosen = PALETTES.find(p => p.id === paletteId) || PALETTES[0];
         if (chosen.id === 'teal') {
           document.documentElement.removeAttribute('data-palette');
-          if (document.body) document.body.removeAttribute('data-palette');
         } else {
           document.documentElement.setAttribute('data-palette', chosen.id);
-          if (document.body) document.body.setAttribute('data-palette', chosen.id);
         }
         paletteActiveName.textContent = chosen.label;
         Array.from(paletteMatrix.children).forEach(btn => {
