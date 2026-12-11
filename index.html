@@ -14,6 +14,10 @@
         if (localStorage.getItem('bh-builds-theme') === 'dark') {
           document.documentElement.classList.add('dark', 'dark-theme');
         }
+        var savedPalette = localStorage.getItem('bh-builds-palette');
+        if (savedPalette) {
+          document.documentElement.setAttribute('data-palette', savedPalette);
+        }
       } catch (e) {}
     })();
   </script>
@@ -83,6 +87,186 @@
       --shadow-card: 0 8px 24px -8px rgba(6, 12, 17, 0.45);
       --shadow-card-hover: 0 16px 34px -8px rgba(4, 9, 14, 0.65);
       --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(33, 110, 115, 0.28) 0%, rgba(17, 28, 36, 0) 70%);
+    }
+
+
+    /* ==========================================================================
+       3x3 Curated Color Palettes (Light & Dark Variable Overrides)
+       ========================================================================== */
+    html[data-palette="emerald"] {
+      --accent-olive: #1b6b50;
+      --accent-olive-deep: #134d39;
+      --accent-sage: #2ea37a;
+      --accent-sage-soft: rgba(46, 163, 122, 0.11);
+      --accent-sage-soft-hover: rgba(46, 163, 122, 0.18);
+      --border-highlight: rgba(27, 107, 80, 0.42);
+      --focus-ring: rgba(27, 107, 80, 0.18);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(46, 163, 122, 0.16) 0%, rgba(244, 248, 247, 0) 70%);
+    }
+    html.dark[data-palette="emerald"],
+    html.dark-theme[data-palette="emerald"] {
+      --accent-olive: #4fd1a5;
+      --accent-olive-deep: #86f5ce;
+      --accent-sage: #34b388;
+      --accent-sage-soft: rgba(79, 209, 165, 0.14);
+      --accent-sage-soft-hover: rgba(79, 209, 165, 0.22);
+      --border-highlight: rgba(79, 209, 165, 0.46);
+      --focus-ring: rgba(79, 209, 165, 0.22);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(27, 107, 80, 0.28) 0%, rgba(17, 28, 36, 0) 70%);
+    }
+
+    html[data-palette="cobalt"] {
+      --accent-olive: #1d5fa7;
+      --accent-olive-deep: #14457a;
+      --accent-sage: #3889d6;
+      --accent-sage-soft: rgba(56, 137, 214, 0.11);
+      --accent-sage-soft-hover: rgba(56, 137, 214, 0.18);
+      --border-highlight: rgba(29, 95, 167, 0.42);
+      --focus-ring: rgba(29, 95, 167, 0.18);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 137, 214, 0.16) 0%, rgba(244, 248, 247, 0) 70%);
+    }
+    html.dark[data-palette="cobalt"],
+    html.dark-theme[data-palette="cobalt"] {
+      --accent-olive: #64b0f7;
+      --accent-olive-deep: #9ad0ff;
+      --accent-sage: #4496e3;
+      --accent-sage-soft: rgba(100, 176, 247, 0.14);
+      --accent-sage-soft-hover: rgba(100, 176, 247, 0.22);
+      --border-highlight: rgba(100, 176, 247, 0.46);
+      --focus-ring: rgba(100, 176, 247, 0.22);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(29, 95, 167, 0.30) 0%, rgba(17, 28, 36, 0) 70%);
+    }
+
+    html[data-palette="indigo"] {
+      --accent-olive: #434ea6;
+      --accent-olive-deep: #30387a;
+      --accent-sage: #6472d4;
+      --accent-sage-soft: rgba(100, 114, 212, 0.11);
+      --accent-sage-soft-hover: rgba(100, 114, 212, 0.18);
+      --border-highlight: rgba(67, 78, 166, 0.42);
+      --focus-ring: rgba(67, 78, 166, 0.18);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(100, 114, 212, 0.16) 0%, rgba(244, 248, 247, 0) 70%);
+    }
+    html.dark[data-palette="indigo"],
+    html.dark-theme[data-palette="indigo"] {
+      --accent-olive: #8e9bf5;
+      --accent-olive-deep: #bcc4ff;
+      --accent-sage: #7180e3;
+      --accent-sage-soft: rgba(142, 155, 245, 0.14);
+      --accent-sage-soft-hover: rgba(142, 155, 245, 0.22);
+      --border-highlight: rgba(142, 155, 245, 0.46);
+      --focus-ring: rgba(142, 155, 245, 0.22);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(67, 78, 166, 0.30) 0%, rgba(17, 28, 36, 0) 70%);
+    }
+
+    html[data-palette="plum"] {
+      --accent-olive: #6d4396;
+      --accent-olive-deep: #502f70;
+      --accent-sage: #9363c2;
+      --accent-sage-soft: rgba(147, 99, 194, 0.11);
+      --accent-sage-soft-hover: rgba(147, 99, 194, 0.18);
+      --border-highlight: rgba(109, 67, 150, 0.42);
+      --focus-ring: rgba(109, 67, 150, 0.18);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(147, 99, 194, 0.16) 0%, rgba(244, 248, 247, 0) 70%);
+    }
+    html.dark[data-palette="plum"],
+    html.dark-theme[data-palette="plum"] {
+      --accent-olive: #bc8ef0;
+      --accent-olive-deep: #d9bdff;
+      --accent-sage: #9f70d4;
+      --accent-sage-soft: rgba(188, 142, 240, 0.14);
+      --accent-sage-soft-hover: rgba(188, 142, 240, 0.22);
+      --border-highlight: rgba(188, 142, 240, 0.46);
+      --focus-ring: rgba(188, 142, 240, 0.22);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(109, 67, 150, 0.30) 0%, rgba(17, 28, 36, 0) 70%);
+    }
+
+    html[data-palette="crimson"] {
+      --accent-olive: #a63452;
+      --accent-olive-deep: #7a2239;
+      --accent-sage: #cf5373;
+      --accent-sage-soft: rgba(207, 83, 115, 0.11);
+      --accent-sage-soft-hover: rgba(207, 83, 115, 0.18);
+      --border-highlight: rgba(166, 52, 82, 0.42);
+      --focus-ring: rgba(166, 52, 82, 0.18);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(207, 83, 115, 0.15) 0%, rgba(244, 248, 247, 0) 70%);
+    }
+    html.dark[data-palette="crimson"],
+    html.dark-theme[data-palette="crimson"] {
+      --accent-olive: #f27e9d;
+      --accent-olive-deep: #ffb3c7;
+      --accent-sage: #db5e7f;
+      --accent-sage-soft: rgba(242, 126, 157, 0.14);
+      --accent-sage-soft-hover: rgba(242, 126, 157, 0.22);
+      --border-highlight: rgba(242, 126, 157, 0.46);
+      --focus-ring: rgba(242, 126, 157, 0.22);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(166, 52, 82, 0.28) 0%, rgba(17, 28, 36, 0) 70%);
+    }
+
+    html[data-palette="terracotta"] {
+      --accent-olive: #b35424;
+      --accent-olive-deep: #853b16;
+      --accent-sage: #db7642;
+      --accent-sage-soft: rgba(219, 118, 66, 0.11);
+      --accent-sage-soft-hover: rgba(219, 118, 66, 0.18);
+      --border-highlight: rgba(179, 84, 36, 0.42);
+      --focus-ring: rgba(179, 84, 36, 0.18);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(219, 118, 66, 0.15) 0%, rgba(244, 248, 247, 0) 70%);
+    }
+    html.dark[data-palette="terracotta"],
+    html.dark-theme[data-palette="terracotta"] {
+      --accent-olive: #f29868;
+      --accent-olive-deep: #ffc2a1;
+      --accent-sage: #db7c4b;
+      --accent-sage-soft: rgba(242, 152, 104, 0.14);
+      --accent-sage-soft-hover: rgba(242, 152, 104, 0.22);
+      --border-highlight: rgba(242, 152, 104, 0.46);
+      --focus-ring: rgba(242, 152, 104, 0.22);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(179, 84, 36, 0.28) 0%, rgba(17, 28, 36, 0) 70%);
+    }
+
+    html[data-palette="ochre"] {
+      --accent-olive: #946818;
+      --accent-olive-deep: #6b4a0e;
+      --accent-sage: #c28d2b;
+      --accent-sage-soft: rgba(194, 141, 43, 0.12);
+      --accent-sage-soft-hover: rgba(194, 141, 43, 0.19);
+      --border-highlight: rgba(148, 104, 24, 0.42);
+      --focus-ring: rgba(148, 104, 24, 0.18);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(194, 141, 43, 0.15) 0%, rgba(244, 248, 247, 0) 70%);
+    }
+    html.dark[data-palette="ochre"],
+    html.dark-theme[data-palette="ochre"] {
+      --accent-olive: #e3b354;
+      --accent-olive-deep: #ffd685;
+      --accent-sage: #c99736;
+      --accent-sage-soft: rgba(227, 179, 84, 0.14);
+      --accent-sage-soft-hover: rgba(227, 179, 84, 0.22);
+      --border-highlight: rgba(227, 179, 84, 0.46);
+      --focus-ring: rgba(227, 179, 84, 0.22);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(148, 104, 24, 0.28) 0%, rgba(17, 28, 36, 0) 70%);
+    }
+
+    html[data-palette="graphite"] {
+      --accent-olive: #3a5259;
+      --accent-olive-deep: #25363b;
+      --accent-sage: #597c85;
+      --accent-sage-soft: rgba(89, 124, 133, 0.12);
+      --accent-sage-soft-hover: rgba(89, 124, 133, 0.19);
+      --border-highlight: rgba(58, 82, 89, 0.42);
+      --focus-ring: rgba(58, 82, 89, 0.18);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(89, 124, 133, 0.15) 0%, rgba(244, 248, 247, 0) 70%);
+    }
+    html.dark[data-palette="graphite"],
+    html.dark-theme[data-palette="graphite"] {
+      --accent-olive: #94b5bf;
+      --accent-olive-deep: #c4dee6;
+      --accent-sage: #7396a1;
+      --accent-sage-soft: rgba(148, 181, 191, 0.14);
+      --accent-sage-soft-hover: rgba(148, 181, 191, 0.22);
+      --border-highlight: rgba(148, 181, 191, 0.46);
+      --focus-ring: rgba(148, 181, 191, 0.22);
+      --glow-radial: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(58, 82, 89, 0.30) 0%, rgba(17, 28, 36, 0) 70%);
     }
 
     *, *::before, *::after {
@@ -277,6 +461,158 @@
       color: var(--accent-olive-deep);
       box-shadow: 0 1px 2px rgba(19, 34, 44, 0.08);
     }
+
+    /* Color Palette Trigger & 3x3 Matrix Popup Menu */
+    .palette-menu-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .palette-trigger-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-subtle);
+      color: var(--accent-olive-deep);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .palette-trigger-btn:hover,
+    .palette-trigger-btn[aria-expanded="true"] {
+      background: var(--accent-sage-soft);
+      border-color: var(--border-highlight);
+      color: var(--accent-olive-deep);
+    }
+
+    .palette-trigger-btn:active {
+      transform: scale(0.97);
+    }
+
+    .palette-trigger-dot {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-olive);
+      box-shadow: 0 0 0 1.5px var(--bg-surface);
+      pointer-events: none;
+    }
+
+    .palette-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 60;
+      width: 176px;
+      padding: 10px;
+      border-radius: var(--radius-lg);
+      background: var(--header-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-highlight);
+      border-top: 2px solid var(--accent-olive);
+      box-shadow: 0 16px 36px -10px rgba(19, 34, 44, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, -6px, 0) scale(0.98);
+      transform-origin: top right;
+      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.18s ease;
+    }
+
+    .palette-popover.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .palette-popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 0 2px;
+    }
+
+    .palette-popover-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .palette-active-name {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-olive-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .palette-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .palette-swatch-btn {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--swatch-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .palette-swatch-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--swatch-primary);
+      background: var(--bg-surface-hover);
+      box-shadow: 0 4px 10px -4px rgba(19, 34, 44, 0.22);
+    }
+
+    .palette-swatch-btn:active {
+      transform: scale(0.95);
+    }
+
+    .palette-swatch-btn.is-selected {
+      border: 1.5px solid var(--swatch-primary);
+      background: var(--accent-sage-soft);
+      box-shadow: 0 0 0 2px var(--focus-ring);
+    }
+
+    .palette-swatch-btn .palette-cell-icon {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
 
     .cta-btn {
       display: inline-flex;
@@ -1345,6 +1681,13 @@
         flex: 1 1 auto;
       }
 
+      .palette-popover {
+        left: 0;
+        right: auto;
+        transform-origin: top left;
+      }
+
+
       .page-shell {
         padding: 12px;
         gap: 12px;
@@ -1445,6 +1788,27 @@
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
+        </div>
+
+        <div class="palette-menu-wrap" id="paletteMenuWrap">
+          <button type="button" class="palette-trigger-btn" id="paletteTriggerBtn" title="Color Palette" aria-label="Change color palette" aria-haspopup="true" aria-expanded="false" aria-controls="palettePopover">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+            </svg>
+            <span class="palette-trigger-dot" aria-hidden="true"></span>
+          </button>
+
+          <div class="palette-popover" id="palettePopover" role="dialog" aria-label="Color Palette Selector">
+            <div class="palette-popover-header">
+              <span class="palette-popover-title">Palette</span>
+              <span class="palette-active-name" id="paletteActiveName">Teal</span>
+            </div>
+            <div class="palette-matrix" id="paletteMatrix" role="group" aria-label="Color palette options"></div>
+          </div>
         </div>
 
         <button type="button" class="cta-btn" id="openContactBtn">
@@ -1904,6 +2268,97 @@
         try { localStorage.setItem(THEME_STORAGE_KEY, 'dark'); } catch (e) {}
       });
 
+      // 3x3 Color Palette Popup Menu Logic
+      const PALETTE_STORAGE_KEY = 'bh-builds-palette';
+      const PALETTES = [
+        { id: 'teal',       label: 'Teal',       primary: '#216e73', secondary: '#2e9b8c', dot1: '#184e53', dot2: '#58cc9f', dot3: '#e69d45' },
+        { id: 'emerald',    label: 'Emerald',    primary: '#1b6b50', secondary: '#2ea37a', dot1: '#134d39', dot2: '#4fd1a5', dot3: '#86f5ce' },
+        { id: 'cobalt',     label: 'Cobalt',     primary: '#1d5fa7', secondary: '#3889d6', dot1: '#14457a', dot2: '#64b0f7', dot3: '#9ad0ff' },
+        { id: 'indigo',     label: 'Indigo',     primary: '#434ea6', secondary: '#6472d4', dot1: '#30387a', dot2: '#8e9bf5', dot3: '#bcc4ff' },
+        { id: 'plum',       label: 'Plum',       primary: '#6d4396', secondary: '#9363c2', dot1: '#502f70', dot2: '#bc8ef0', dot3: '#d9bdff' },
+        { id: 'crimson',    label: 'Crimson',    primary: '#a63452', secondary: '#cf5373', dot1: '#7a2239', dot2: '#f27e9d', dot3: '#ffb3c7' },
+        { id: 'terracotta', label: 'Terracotta', primary: '#b35424', secondary: '#db7642', dot1: '#853b16', dot2: '#f29868', dot3: '#ffc2a1' },
+        { id: 'ochre',      label: 'Ochre',      primary: '#946818', secondary: '#c28d2b', dot1: '#6b4a0e', dot2: '#e3b354', dot3: '#ffd685' },
+        { id: 'graphite',   label: 'Graphite',   primary: '#3a5259', secondary: '#597c85', dot1: '#25363b', dot2: '#94b5bf', dot3: '#c4dee6' }
+      ];
+
+      const paletteMenuWrap = document.getElementById('paletteMenuWrap');
+      const paletteTriggerBtn = document.getElementById('paletteTriggerBtn');
+      const palettePopover = document.getElementById('palettePopover');
+      const paletteMatrix = document.getElementById('paletteMatrix');
+      const paletteActiveName = document.getElementById('paletteActiveName');
+
+      function renderPaletteMatrix() {
+        paletteMatrix.innerHTML = '';
+        PALETTES.forEach(p => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'palette-swatch-btn';
+          btn.dataset.paletteId = p.id;
+          btn.title = p.label;
+          btn.setAttribute('aria-label', `${p.label} color palette`);
+          btn.style.setProperty('--swatch-primary', p.primary);
+          btn.innerHTML = `
+            <svg class="palette-cell-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.2C6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c.9 0 1.6-.72 1.6-1.64 0-.42-.17-.81-.42-1.09-.28-.28-.42-.63-.42-1.09a1.59 1.59 0 0 1 1.62-1.62h1.94c2.96 0 5.38-2.42 5.38-5.38C21.7 6.09 17.3 2.2 12 2.2z" fill="${p.secondary}" fill-opacity="0.22" stroke="${p.primary}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="8.2" cy="8.2" r="1.45" fill="${p.primary}"/>
+              <circle cx="13.2" cy="6.8" r="1.45" fill="${p.secondary}"/>
+              <circle cx="17.1" cy="10.4" r="1.45" fill="${p.dot3}"/>
+              <circle cx="6.8" cy="12.9" r="1.45" fill="${p.dot1}"/>
+            </svg>
+          `;
+          btn.addEventListener('click', () => {
+            applyPalette(p.id);
+            try { localStorage.setItem(PALETTE_STORAGE_KEY, p.id); } catch (e) {}
+            closePaletteMenu();
+          });
+          paletteMatrix.appendChild(btn);
+        });
+      }
+
+      function applyPalette(paletteId) {
+        const chosen = PALETTES.find(p => p.id === paletteId) || PALETTES[0];
+        if (chosen.id === 'teal') {
+          document.documentElement.removeAttribute('data-palette');
+        } else {
+          document.documentElement.setAttribute('data-palette', chosen.id);
+        }
+        paletteActiveName.textContent = chosen.label;
+        Array.from(paletteMatrix.children).forEach(btn => {
+          const isMatch = btn.dataset.paletteId === chosen.id;
+          btn.classList.toggle('is-selected', isMatch);
+          btn.setAttribute('aria-pressed', String(isMatch));
+        });
+      }
+
+      function openPaletteMenu() {
+        palettePopover.classList.add('is-open');
+        paletteTriggerBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closePaletteMenu() {
+        palettePopover.classList.remove('is-open');
+        paletteTriggerBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      renderPaletteMatrix();
+      applyPalette(document.documentElement.getAttribute('data-palette') || 'teal');
+
+      paletteTriggerBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (palettePopover.classList.contains('is-open')) {
+          closePaletteMenu();
+        } else {
+          openPaletteMenu();
+        }
+      });
+
+      document.addEventListener('click', e => {
+        if (palettePopover.classList.contains('is-open') && !paletteMenuWrap.contains(e.target)) {
+          closePaletteMenu();
+        }
+      });
+
       // Animated Cookie Consent Banner Logic
       const COOKIE_CONSENT_KEY = 'bh-builds-cookie-consent';
       const cookieBanner = document.getElementById('cookieBanner');
@@ -2097,6 +2552,11 @@
       });
 
       document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && palettePopover.classList.contains('is-open')) {
+          closePaletteMenu();
+          paletteTriggerBtn.focus();
+          return;
+        }
         if (contactModal.classList.contains('open')) {
           if (e.key === 'Escape') contactModal.classList.remove('open');
           return;
