@@ -2657,42 +2657,7 @@
       document.getElementById('closeContactModal').addEventListener('click', () => contactModal.classList.remove('open'));
       contactModal.addEventListener('click', e => { if (e.target === contactModal) contactModal.classList.remove('open'); });
 
-      // Segmented Sun / Moon Switch Theme Toggle (style.css Pattern)
-      const THEME_STORAGE_KEY = 'bh-builds-theme';
-      const lightThemeBtn = document.getElementById('lightThemeBtn');
-      const darkThemeBtn = document.getElementById('darkThemeBtn');
-
-      function applyTheme(theme) {
-        const isDark = theme === 'dark';
-        document.documentElement.classList.toggle('dark', isDark);
-        document.documentElement.classList.toggle('dark-theme', isDark);
-        document.body.classList.toggle('dark-theme', isDark);
-        lightThemeBtn.classList.toggle('is-active', !isDark);
-        darkThemeBtn.classList.toggle('is-active', isDark);
-        lightThemeBtn.setAttribute('aria-pressed', String(!isDark));
-        darkThemeBtn.setAttribute('aria-pressed', String(isDark));
-        if (typeof applyPalette === 'function') {
-          applyPalette(document.documentElement.getAttribute('data-palette') || 'teal');
-        }
-      }
-
-      if (document.documentElement.classList.contains('dark') || document.documentElement.classList.contains('dark-theme')) {
-        applyTheme('dark');
-      } else {
-        applyTheme('light');
-      }
-
-      lightThemeBtn.addEventListener('click', () => {
-        applyTheme('light');
-        try { localStorage.setItem(THEME_STORAGE_KEY, 'light'); } catch (e) {}
-      });
-
-      darkThemeBtn.addEventListener('click', () => {
-        applyTheme('dark');
-        try { localStorage.setItem(THEME_STORAGE_KEY, 'dark'); } catch (e) {}
-      });
-
-      // 3x3 Color Palette Popup Menu Logic
+      // 3x3 Color Palette Popup Menu Logic (Declared before theme initialization to avoid TDZ)
       const PALETTE_STORAGE_KEY = 'bh-builds-palette';
       const PALETTES = [
         { id: 'teal',       label: 'Teal',       primary: '#216e73', primaryDark: '#58cc9f', secondary: '#2e9b8c', secondaryDark: '#34a696', dot1: '#184e53', dot1Dark: '#8ef5b8', dot3: '#e69d45' },
@@ -2711,6 +2676,39 @@
       const palettePopover = document.getElementById('palettePopover');
       const paletteMatrix = document.getElementById('paletteMatrix');
       const paletteActiveName = document.getElementById('paletteActiveName');
+
+      // Segmented Sun / Moon Switch Theme Toggle (style.css Pattern)
+      const THEME_STORAGE_KEY = 'bh-builds-theme';
+      const lightThemeBtn = document.getElementById('lightThemeBtn');
+      const darkThemeBtn = document.getElementById('darkThemeBtn');
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.classList.toggle('dark-theme', isDark);
+        document.body.classList.toggle('dark-theme', isDark);
+        lightThemeBtn.classList.toggle('is-active', !isDark);
+        darkThemeBtn.classList.toggle('is-active', isDark);
+        lightThemeBtn.setAttribute('aria-pressed', String(!isDark));
+        darkThemeBtn.setAttribute('aria-pressed', String(isDark));
+        applyPalette(document.documentElement.getAttribute('data-palette') || 'teal');
+      }
+
+      if (document.documentElement.classList.contains('dark') || document.documentElement.classList.contains('dark-theme')) {
+        applyTheme('dark');
+      } else {
+        applyTheme('light');
+      }
+
+      lightThemeBtn.addEventListener('click', () => {
+        applyTheme('light');
+        try { localStorage.setItem(THEME_STORAGE_KEY, 'light'); } catch (e) {}
+      });
+
+      darkThemeBtn.addEventListener('click', () => {
+        applyTheme('dark');
+        try { localStorage.setItem(THEME_STORAGE_KEY, 'dark'); } catch (e) {}
+      });
 
       function renderPaletteMatrix() {
         paletteMatrix.innerHTML = '';
