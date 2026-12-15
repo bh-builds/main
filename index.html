@@ -18,6 +18,9 @@
         if (savedPalette) {
           document.documentElement.setAttribute('data-palette', savedPalette);
         }
+        if (localStorage.getItem('bh-builds-view-mode') === 'apps') {
+          document.documentElement.classList.add('apps-mode');
+        }
       } catch (e) {}
     })();
   </script>
@@ -109,6 +112,8 @@
     }
     html.dark[data-palette="emerald"],
     html.dark-theme[data-palette="emerald"],
+    html.dark[data-palette="emerald"] body,
+    html.dark-theme[data-palette="emerald"] body,
     body.dark-theme[data-palette="emerald"] {
       --bg-base: #0f1d18;
       --bg-surface: rgba(22, 52, 42, 0.64);
@@ -146,6 +151,8 @@
     }
     html.dark[data-palette="cobalt"],
     html.dark-theme[data-palette="cobalt"],
+    html.dark[data-palette="cobalt"] body,
+    html.dark-theme[data-palette="cobalt"] body,
     body.dark-theme[data-palette="cobalt"] {
       --bg-base: #0f1824;
       --bg-surface: rgba(23, 44, 70, 0.64);
@@ -183,6 +190,8 @@
     }
     html.dark[data-palette="indigo"],
     html.dark-theme[data-palette="indigo"],
+    html.dark[data-palette="indigo"] body,
+    html.dark-theme[data-palette="indigo"] body,
     body.dark-theme[data-palette="indigo"] {
       --bg-base: #121424;
       --bg-surface: rgba(31, 36, 68, 0.64);
@@ -220,6 +229,8 @@
     }
     html.dark[data-palette="plum"],
     html.dark-theme[data-palette="plum"],
+    html.dark[data-palette="plum"] body,
+    html.dark-theme[data-palette="plum"] body,
     body.dark-theme[data-palette="plum"] {
       --bg-base: #181222;
       --bg-surface: rgba(44, 31, 64, 0.64);
@@ -257,6 +268,8 @@
     }
     html.dark[data-palette="crimson"],
     html.dark-theme[data-palette="crimson"],
+    html.dark[data-palette="crimson"] body,
+    html.dark-theme[data-palette="crimson"] body,
     body.dark-theme[data-palette="crimson"] {
       --bg-base: #1f1217;
       --bg-surface: rgba(58, 28, 39, 0.64);
@@ -294,6 +307,8 @@
     }
     html.dark[data-palette="terracotta"],
     html.dark-theme[data-palette="terracotta"],
+    html.dark[data-palette="terracotta"] body,
+    html.dark-theme[data-palette="terracotta"] body,
     body.dark-theme[data-palette="terracotta"] {
       --bg-base: #1f1511;
       --bg-surface: rgba(58, 35, 25, 0.64);
@@ -331,6 +346,8 @@
     }
     html.dark[data-palette="ochre"],
     html.dark-theme[data-palette="ochre"],
+    html.dark[data-palette="ochre"] body,
+    html.dark-theme[data-palette="ochre"] body,
     body.dark-theme[data-palette="ochre"] {
       --bg-base: #1c1810;
       --bg-surface: rgba(52, 43, 24, 0.64);
@@ -368,6 +385,8 @@
     }
     html.dark[data-palette="graphite"],
     html.dark-theme[data-palette="graphite"],
+    html.dark[data-palette="graphite"] body,
+    html.dark-theme[data-palette="graphite"] body,
     body.dark-theme[data-palette="graphite"] {
       --bg-base: #121719;
       --bg-surface: rgba(32, 42, 46, 0.66);
@@ -740,6 +759,193 @@
       height: 22px;
       display: block;
     }
+
+    /* View Mode Toggle Button (Webpage Mode <-> Apps Mode) */
+    .view-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-subtle);
+      color: var(--accent-olive-deep);
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .view-mode-btn:hover {
+      background: var(--accent-sage-soft);
+      border-color: var(--border-highlight);
+      color: var(--accent-olive-deep);
+    }
+
+    .view-mode-btn.is-apps {
+      background: var(--accent-sage-soft);
+      border-color: var(--border-highlight);
+      color: var(--accent-olive-deep);
+      box-shadow: 0 0 0 2px var(--focus-ring);
+    }
+
+    .view-mode-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       Apps Mode (Mobile / Tablet Home-Screen Launcher: Icon + Text Only)
+       ========================================================================== */
+    html.apps-mode .welcome-hint,
+    html.apps-mode .carousel-btn,
+    html.apps-mode .carousel-footer-bar {
+      display: none !important;
+    }
+
+    html.apps-mode .carousel-stage {
+      display: block;
+    }
+
+    html.apps-mode .carousel-viewport {
+      overflow: visible;
+      padding: 4px 0 8px;
+      touch-action: auto;
+    }
+
+    html.apps-mode .carousel-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 20px 14px;
+      transform: none !important;
+      transition: none !important;
+      justify-items: center;
+      align-items: start;
+      max-width: 720px;
+      margin: 6px auto 12px;
+      width: 100%;
+    }
+
+    html.apps-mode .app-card {
+      flex: none;
+      width: 100%;
+      max-width: 124px;
+      min-height: 0 !important;
+      background: transparent;
+      border: none;
+      border-top: none;
+      box-shadow: none;
+      padding: 8px 4px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      gap: 9px;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html.apps-mode .app-card:hover {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      transform: translateY(-3px);
+    }
+
+    html.apps-mode .app-card:active {
+      transform: scale(0.94);
+    }
+
+    html.apps-mode .card-header {
+      width: 100%;
+      justify-content: center;
+    }
+
+    html.apps-mode .card-title-cluster {
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+    }
+
+    /* Squircle Mobile/Tablet App Icon Tile */
+    html.apps-mode .app-icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-highlight);
+      border-top: 2px solid var(--accent-olive);
+      color: var(--accent-olive-deep);
+      box-shadow: 0 10px 22px -8px rgba(19, 34, 44, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, background-color 0.15s ease;
+    }
+
+    html.dark.apps-mode .app-icon-box,
+    html.dark-theme.apps-mode .app-icon-box {
+      box-shadow: 0 12px 24px -8px rgba(4, 9, 14, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    html.apps-mode .app-card:hover .app-icon-box {
+      transform: scale(1.06);
+      background: var(--bg-surface-hover);
+      box-shadow: 0 14px 28px -8px rgba(19, 34, 44, 0.32);
+    }
+
+    html.apps-mode .app-icon-box .ui-icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    html.apps-mode .title-stack {
+      align-items: center;
+      width: 100%;
+    }
+
+    html.apps-mode .app-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-align: center;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    /* Hide eyebrow, descriptions, tags, and footer hints in Apps Mode */
+    html.apps-mode .card-eyebrow,
+    html.apps-mode .card-body,
+    html.apps-mode .card-footer {
+      display: none !important;
+    }
+
+    @media (max-width: 560px) {
+      html.apps-mode .carousel-track {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px 8px;
+      }
+
+      html.apps-mode .app-icon-box {
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+      }
+
+      html.apps-mode .app-icon-box .ui-icon {
+        width: 25px;
+        height: 25px;
+      }
+
+      html.apps-mode .app-title {
+        font-size: 11.5px;
+      }
+    }
+
 
 
     .cta-btn {
@@ -1939,6 +2145,20 @@
           </div>
         </div>
 
+        <button type="button" class="view-mode-btn" id="viewModeBtn" title="Switch to Apps Mode" aria-label="Switch to Apps Mode" aria-pressed="false">
+          <svg class="ui-icon" id="viewModeIconApps" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <svg class="ui-icon" id="viewModeIconWeb" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <line x1="2" y1="9" x2="22" y2="9"></line>
+            <line x1="9" y1="9" x2="9" y2="20"></line>
+          </svg>
+        </button>
+
         <button type="button" class="cta-btn" id="openContactBtn">
           <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -2175,7 +2395,49 @@
               </div>
             </a>
 
-            <!-- App 6: Attendance Monitoring -->
+            <!-- App 6: Konfirmasi Absen -->
+            <a href="https://bh-builds.github.io/konfirmasiabsen/" target="_blank" rel="noopener" class="app-card" data-category="field">
+              <div class="card-header">
+                <div class="card-title-cluster">
+                  <div class="app-icon-box">
+                    <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="8.5" cy="7" r="4"></circle>
+                      <polyline points="17 11 19 13 23 9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="title-stack">
+                    <span class="card-eyebrow">Attendance &amp; Verification</span>
+                    <h2 class="app-title">Konfirmasi Absen</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <p class="app-desc">Attendance confirmation and clarification portal with live status recaps, admin review workflows, and personnel matrices.</p>
+                <ul class="app-desc-list">
+                  <li>Real-time check-in clarification submissions with KPI summary cards</li>
+                  <li>Interactive Rekapitulasi Kehadiran matrix backed by Google Apps Script</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <div class="tech-tags">
+                  <span class="tech-tag">Apps Script</span>
+                  <span class="tech-tag">Sheets DB</span>
+                  <span class="tech-tag">Responsive UI</span>
+                </div>
+                <span class="launch-hint">
+                  <span>View Live App</span>
+                  <span class="launch-arrow">
+                    <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
+                </span>
+              </div>
+            </a>
+
+            <!-- App 7: Attendance Monitoring -->
             <article class="app-card contact-trigger" data-category="dashboard" role="button" tabindex="0">
               <div class="card-header">
                 <div class="card-title-cluster">
@@ -2228,7 +2490,7 @@
 
       <div class="carousel-footer-bar">
         <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Application slides"></div>
-        <span class="carousel-counter" id="carouselCounter">1–3 of 6</span>
+        <span class="carousel-counter" id="carouselCounter">1–3 of 7</span>
       </div>
     </section>
 
@@ -2378,6 +2640,9 @@
         darkThemeBtn.classList.toggle('is-active', isDark);
         lightThemeBtn.setAttribute('aria-pressed', String(!isDark));
         darkThemeBtn.setAttribute('aria-pressed', String(isDark));
+        if (typeof applyPalette === 'function') {
+          applyPalette(document.documentElement.getAttribute('data-palette') || 'teal');
+        }
       }
 
       if (document.documentElement.classList.contains('dark') || document.documentElement.classList.contains('dark-theme')) {
@@ -2453,8 +2718,10 @@
         const chosen = PALETTES.find(p => p.id === paletteId) || PALETTES[0];
         if (chosen.id === 'teal') {
           document.documentElement.removeAttribute('data-palette');
+          if (document.body) document.body.removeAttribute('data-palette');
         } else {
           document.documentElement.setAttribute('data-palette', chosen.id);
+          if (document.body) document.body.setAttribute('data-palette', chosen.id);
         }
         paletteActiveName.textContent = chosen.label;
         Array.from(paletteMatrix.children).forEach(btn => {
@@ -2490,6 +2757,39 @@
         if (palettePopover.classList.contains('is-open') && !paletteMenuWrap.contains(e.target)) {
           closePaletteMenu();
         }
+      });
+
+      // View Mode Toggle Logic (Webpage Carousel <-> Mobile/Tablet Apps Launcher)
+      const VIEW_MODE_STORAGE_KEY = 'bh-builds-view-mode';
+      const viewModeBtn = document.getElementById('viewModeBtn');
+      const viewModeIconApps = document.getElementById('viewModeIconApps');
+      const viewModeIconWeb = document.getElementById('viewModeIconWeb');
+
+      function applyViewMode(mode) {
+        const isApps = mode === 'apps';
+        document.documentElement.classList.toggle('apps-mode', isApps);
+        viewModeBtn.classList.toggle('is-apps', isApps);
+        viewModeBtn.setAttribute('aria-pressed', String(isApps));
+        viewModeBtn.title = isApps ? 'Switch to Webpage Mode' : 'Switch to Apps Mode';
+        viewModeBtn.setAttribute('aria-label', isApps ? 'Switch to Webpage Mode' : 'Switch to Apps Mode');
+        viewModeIconApps.style.display = isApps ? 'none' : '';
+        viewModeIconWeb.style.display = isApps ? '' : 'none';
+
+        if (!isApps && typeof syncCardHeights === 'function') {
+          requestAnimationFrame(() => {
+            syncCardHeights();
+            buildDots();
+            updateCarousel();
+          });
+        }
+      }
+
+      applyViewMode(document.documentElement.classList.contains('apps-mode') ? 'apps' : 'webpage');
+
+      viewModeBtn.addEventListener('click', () => {
+        const nextMode = document.documentElement.classList.contains('apps-mode') ? 'webpage' : 'apps';
+        applyViewMode(nextMode);
+        try { localStorage.setItem(VIEW_MODE_STORAGE_KEY, nextMode); } catch (e) {}
       });
 
       // Animated Cookie Consent Banner Logic
@@ -2587,6 +2887,10 @@
 
       function syncCardHeights() {
         if (!cards.length) return;
+        if (document.documentElement.classList.contains('apps-mode')) {
+          cards.forEach(card => { card.style.minHeight = ''; });
+          return;
+        }
         cards.forEach(card => {
           card.style.minHeight = '';
         });
@@ -2644,6 +2948,7 @@
 
       // Pointer Drag / Swipe Support
       viewport.addEventListener('pointerdown', e => {
+        if (document.documentElement.classList.contains('apps-mode')) return;
         if (e.button !== 0 && e.pointerType === 'mouse') return;
         isDragging = true;
         wasDragged = false;
@@ -2694,6 +2999,7 @@
           if (e.key === 'Escape') contactModal.classList.remove('open');
           return;
         }
+        if (document.documentElement.classList.contains('apps-mode')) return;
         if (e.key === 'ArrowLeft') goTo(currentIndex - 1);
         if (e.key === 'ArrowRight') goTo(currentIndex + 1);
       });
