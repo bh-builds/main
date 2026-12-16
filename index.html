@@ -966,13 +966,35 @@
       display: flex;
       align-items: stretch;
       gap: var(--gap);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
     .carousel-track.is-dragging {
-      transition: none;
+      transition: none !important;
       cursor: grabbing;
+    }
+
+    .carousel-track.is-sliding .app-card {
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.22s ease;
+    }
+
+    .carousel-track.slide-next .app-card {
+      animation: cardGlideFromRight 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .carousel-track.slide-prev .app-card {
+      animation: cardGlideFromLeft 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardGlideFromRight {
+      0% { transform: translateX(10px) scale(0.992); }
+      100% { transform: translateX(0) scale(1); }
+    }
+
+    @keyframes cardGlideFromLeft {
+      0% { transform: translateX(-10px) scale(0.992); }
+      100% { transform: translateX(0) scale(1); }
     }
 
     .app-card {
@@ -982,7 +1004,6 @@
       height: auto;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-top: 2px solid var(--accent-olive);
       border-radius: var(--radius-lg);
       padding: 18px 20px;
       display: flex;
@@ -994,12 +1015,12 @@
       cursor: pointer;
       user-select: none;
       box-shadow: var(--shadow-card);
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.22s ease, transform 0.22s ease;
     }
 
     .app-card:hover {
       transform: translateY(-2px);
-      border-color: var(--border-highlight);
+      border-color: var(--border-strong);
       background: var(--bg-surface-hover);
       box-shadow: var(--shadow-card-hover);
     }
@@ -1023,7 +1044,7 @@
       min-width: 0;
     }
 
-    /* KPI Icon Box Geometry from style.css (38x38, radius 10px) */
+    /* KPI Icon Box Geometry from style.css (38x38, radius 10px — clean neutral surface) */
     .app-icon-box {
       width: 38px;
       height: 38px;
@@ -1032,10 +1053,10 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: var(--accent-sage-soft);
-      color: var(--accent-olive-deep);
-      border: 1px solid var(--border-highlight);
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      background: var(--bg-surface-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
     }
 
     .app-card:hover .app-icon-box {
@@ -2023,11 +2044,10 @@
       height: 64px !important;
       border-radius: 18px !important;
       background: var(--bg-surface) !important;
-      border: 1px solid var(--border-highlight) !important;
-      border-top: 2px solid var(--accent-olive) !important;
-      color: var(--accent-olive-deep) !important;
+      border: 1px solid var(--border-subtle) !important;
+      color: var(--text-primary) !important;
       box-shadow: 0 10px 22px -8px rgba(19, 34, 44, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
-      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, background-color 0.15s ease !important;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, background-color 0.15s ease, border-color 0.15s ease !important;
     }
 
     html.dark.apps-mode .app-icon-box,
@@ -2993,18 +3013,40 @@
         }
       }
 
-      function updateCarousel() {
+      let slideAnimTimer = null;
+
+      function triggerSlideMotion(direction) {
+        if (!direction) return;
+        track.classList.remove('slide-next', 'slide-prev', 'is-sliding');
+        void track.offsetWidth;
+        track.classList.add('is-sliding', direction > 0 ? 'slide-next' : 'slide-prev');
+        clearTimeout(slideAnimTimer);
+        slideAnimTimer = setTimeout(() => {
+          track.classList.remove('slide-next', 'slide-prev', 'is-sliding');
+        }, 500);
+      }
+
+      function updateCarousel(animate = false, direction = 0) {
         if (document.documentElement.classList.contains('apps-mode')) {
           track.style.transform = 'none';
           return;
         }
         const maxIdx = getMaxIndex();
         const visible = getVisibleCount();
-        currentIndex = Math.max(0, Math.min(currentIndex, maxIdx));
+        const nextIdx = Math.max(0, Math.min(currentIndex, maxIdx));
+        const actualDir = direction || (nextIdx - currentIndex);
+        currentIndex = nextIdx;
 
         const offset = currentIndex * getStepDistance();
         currentTranslate = -offset;
-        track.style.transform = `translate3d(${currentTranslate}px, 0, 0)`;
+
+        if (animate && actualDir !== 0) {
+          triggerSlideMotion(actualDir);
+        }
+
+        requestAnimationFrame(() => {
+          track.style.transform = `translate3d(${currentTranslate}px, 0, 0)`;
+        });
 
         prevBtn.disabled = currentIndex === 0;
         nextBtn.disabled = currentIndex >= maxIdx;
@@ -3021,8 +3063,9 @@
       }
 
       function goTo(index) {
+        const direction = index - currentIndex;
         currentIndex = index;
-        updateCarousel();
+        updateCarousel(true, direction);
       }
 
       prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
@@ -3040,8 +3083,13 @@
 
       window.addEventListener('pointermove', e => {
         if (!isDragging) return;
-        const deltaX = e.clientX - startX;
+        let deltaX = e.clientX - startX;
         if (Math.abs(deltaX) > 6) wasDragged = true;
+        const atStart = currentIndex === 0 && deltaX > 0;
+        const atEnd = currentIndex >= getMaxIndex() && deltaX < 0;
+        if (atStart || atEnd) {
+          deltaX *= 0.28;
+        }
         track.style.transform = `translate3d(${currentTranslate + deltaX}px, 0, 0)`;
       });
 
