@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     (function () {
       try {
@@ -55,6 +55,7 @@
       --radius-md: 10px;
       --radius-lg: 12px;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-narrow: 'Archivo Narrow', 'Roboto Condensed', 'Arial Narrow', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
       --shadow-card: 0 4px 16px -6px rgba(19, 34, 44, 0.07);
@@ -1271,6 +1272,13 @@
       gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
+    }
+
+    .bottombar-tagline {
+      font-family: var(--font-narrow);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
     }
 
     .stack-summary {
@@ -2591,9 +2599,9 @@
 
     <!-- Bottom Bar -->
     <footer class="bottombar">
-      <span>Internal Transformation • Executive Dashboards • Compliance &amp; Audit Tools</span>
+      <span class="bottombar-tagline">Internal Transformation • Executive Dashboards • Compliance &amp; Audit Tools</span>
       <div class="bottombar-right">
-        <span class="stack-summary">UI/UX Design • HTML/JS • Google Apps Script • Google Sheets</span>
+        <span class="stack-summary">UI/UX Design • HTML/JS/CSS</span>
         <button type="button" class="cookie-settings-trigger" id="reopenCookieBanner" aria-label="Cookie preferences">
           <span class="cookie-noto-icon" aria-hidden="true"></span>
           <span>Cookies</span>
