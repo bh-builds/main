@@ -1957,13 +1957,13 @@
     html.apps-mode .carousel-track,
     body.apps-mode .carousel-track {
       display: grid !important;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)) !important;
-      gap: 22px 14px !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 22px 16px !important;
       transform: none !important;
       transition: none !important;
       justify-items: center !important;
       align-items: start !important;
-      max-width: 720px;
+      max-width: 640px;
       margin: 6px auto 12px;
       width: 100%;
     }
@@ -2064,7 +2064,7 @@
       color: var(--text-primary) !important;
       text-align: center !important;
       display: -webkit-box !important;
-      -webkit-line-clamp: 2 !important;
+      -webkit-line-clamp: 3 !important;
       -webkit-box-orient: vertical !important;
       overflow: hidden !important;
       word-break: break-word !important;
@@ -2262,7 +2262,52 @@
               </div>
             </a>
 
-            <!-- App 2: GeoAttend -->
+            <!-- App 2: GeoAttend (GPS-only) -->
+            <a href="https://bh-builds.github.io/geoattend-v0.1/" target="_blank" rel="noopener" class="app-card" data-category="field">
+              <div class="card-header">
+                <div class="card-title-cluster">
+                  <div class="app-icon-box">
+                    <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path d="M12 2v4"></path>
+                      <path d="M12 18v4"></path>
+                      <path d="M2 12h4"></path>
+                      <path d="M18 12h4"></path>
+                      <circle cx="12" cy="12" r="8"></circle>
+                    </svg>
+                  </div>
+                  <div class="title-stack">
+                    <span class="card-eyebrow">Field &amp; Geofencing</span>
+                    <h2 class="app-title">GeoAttend (GPS-only)</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <p class="app-desc">Lightweight GPS-based geofenced attendance web app validating employee check-in coordinates within designated work perimeters.</p>
+                <ul class="app-desc-list">
+                  <li>Real-time Haversine distance &amp; Leaflet perimeter radius verification</li>
+                  <li>Fast mobile check-in logging with timestamp and coordinate audit trail</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <div class="tech-tags">
+                  <span class="tech-tag">Leaflet</span>
+                  <span class="tech-tag">GPS Geofence</span>
+                  <span class="tech-tag">Apps Script</span>
+                </div>
+                <span class="launch-hint">
+                  <span>Launch Live App</span>
+                  <span class="launch-arrow">
+                    <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </span>
+                </span>
+              </div>
+            </a>
+
+            <!-- App 3: GeoAttend with Face Recognition -->
             <a href="https://bh-builds.github.io/geoattend-v0.2/" target="_blank" rel="noopener" class="app-card" data-category="field">
               <div class="card-header">
                 <div class="card-title-cluster">
@@ -2274,7 +2319,7 @@
                   </div>
                   <div class="title-stack">
                     <span class="card-eyebrow">Field &amp; Biometrics</span>
-                    <h2 class="app-title">GeoAttend</h2>
+                    <h2 class="app-title">GeoAttend with Face Recognition</h2>
                   </div>
                 </div>
               </div>
@@ -2303,7 +2348,7 @@
               </div>
             </a>
 
-            <!-- App 3: MonGRC -->
+            <!-- App 4: MonGRC -->
             <a href="https://bh-builds.github.io/mongrc/" target="_blank" rel="noopener" class="app-card" data-category="governance">
               <div class="card-header">
                 <div class="card-title-cluster">
@@ -2343,8 +2388,8 @@
               </div>
             </a>
 
-            <!-- App 4: MonPerjadin -->
-            <a href="https://bh-builds.github.io/monperjadin/" target="_blank" rel="noopener" class="app-card" data-category="dashboard">
+            <!-- App 5: MonPerjadin -->
+            <a href="https://bh-builds.github.io/monperjadinv1/" target="_blank" rel="noopener" class="app-card" data-category="dashboard">
               <div class="card-header">
                 <div class="card-title-cluster">
                   <div class="app-icon-box">
@@ -2386,7 +2431,7 @@
               </div>
             </a>
 
-            <!-- App 5: IDAK Monitor -->
+            <!-- App 6: IDAK Monitor -->
             <a href="https://bh-builds.github.io/IDAKtest-app/" target="_blank" rel="noopener" class="app-card" data-category="health-analytics">
               <div class="card-header">
                 <div class="card-title-cluster">
@@ -2426,7 +2471,7 @@
               </div>
             </a>
 
-            <!-- App 6: Konfirmasi Absen -->
+            <!-- App 7: Konfirmasi Absen -->
             <a href="https://bh-builds.github.io/konfirmasiabsen/" target="_blank" rel="noopener" class="app-card" data-category="field">
               <div class="card-header">
                 <div class="card-title-cluster">
@@ -2468,38 +2513,37 @@
               </div>
             </a>
 
-            <!-- App 7: Attendance Monitoring -->
-            <article class="app-card contact-trigger" data-category="dashboard" role="button" tabindex="0">
+            <!-- App 8: Something Else? -->
+            <article class="app-card contact-trigger" data-category="custom" role="button" tabindex="0">
               <div class="card-header">
                 <div class="card-title-cluster">
                   <div class="app-icon-box">
-                    <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                      <circle cx="9" cy="7" r="4"></circle>
-                      <polyline points="16 11 18 13 22 9"></polyline>
+                    <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                      <line x1="12" y1="17" x2="12.01" y2="17"></line>
                     </svg>
                   </div>
                   <div class="title-stack">
                     <span class="card-eyebrow">Custom Solution</span>
-                    <h2 class="app-title">Attendance Monitoring</h2>
+                    <h2 class="app-title">Something Else?</h2>
                   </div>
                 </div>
               </div>
               <div class="card-body">
-                <p class="app-desc">Employee attendance monitoring and verification system designed for daily team check-in tracking and automated recaps.</p>
+                <p class="app-desc">Need a tailored dashboard, workflow automation, or lightweight internal web utility built around your team's data?</p>
                 <ul class="app-desc-list">
-                  <li>Real-time employee presence confirmation and automated status summaries</li>
-                  <li>Centralized Google Sheets storage with GPS and timestamp tracking</li>
+                  <li>Custom Google Apps Script, Sheets DB, and interactive GeoJSON integrations</li>
+                  <li>Fast, zero-bloat single-page interfaces designed for clarity and reliability</li>
                 </ul>
               </div>
               <div class="card-footer">
                 <div class="tech-tags">
+                  <span class="tech-tag">Custom Build</span>
                   <span class="tech-tag">Apps Script</span>
-                  <span class="tech-tag">Sheets DB</span>
                   <span class="tech-tag">Web App</span>
                 </div>
                 <span class="launch-hint">
-                  <span>Request Demo</span>
+                  <span>Get in Touch</span>
                   <span class="launch-arrow">
                     <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -2521,7 +2565,7 @@
 
       <div class="carousel-footer-bar">
         <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Application slides"></div>
-        <span class="carousel-counter" id="carouselCounter">1–3 of 7</span>
+        <span class="carousel-counter" id="carouselCounter">1–3 of 8</span>
       </div>
     </section>
 
