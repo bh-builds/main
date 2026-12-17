@@ -2051,11 +2051,11 @@
       width: 64px !important;
       height: 64px !important;
       border-radius: 18px !important;
-      background: var(--bg-surface) !important;
-      border: 1px solid var(--border-subtle) !important;
-      color: var(--text-primary) !important;
+      background: var(--accent-sage-soft) !important;
+      border: 1px solid var(--border-highlight) !important;
+      color: var(--accent-olive-deep) !important;
       box-shadow: 0 10px 22px -8px rgba(19, 34, 44, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
-      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, background-color 0.15s ease, border-color 0.15s ease !important;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
     }
 
     html.dark.apps-mode .app-icon-box,
@@ -2067,8 +2067,16 @@
     html.apps-mode .app-card:hover .app-icon-box,
     body.apps-mode .app-card:hover .app-icon-box {
       transform: scale(1.06) !important;
-      background: var(--bg-surface-hover) !important;
+      background: var(--accent-olive) !important;
+      border-color: var(--accent-olive) !important;
+      color: #ffffff !important;
       box-shadow: 0 14px 28px -8px rgba(19, 34, 44, 0.32) !important;
+    }
+
+    html.dark.apps-mode .app-card:hover .app-icon-box,
+    html.dark-theme.apps-mode .app-card:hover .app-icon-box,
+    body.dark-theme.apps-mode .app-card:hover .app-icon-box {
+      color: #111c24 !important;
     }
 
     html.apps-mode .app-icon-box .ui-icon,
