@@ -1974,6 +1974,27 @@
       transform: scale(0.97);
     }
 
+    /* Ensure view mode toggle strictly shows only one icon at a time */
+    #viewModeIconApps {
+      display: inline-block;
+    }
+
+    #viewModeIconWeb {
+      display: none;
+    }
+
+    html.apps-mode #viewModeIconApps,
+    body.apps-mode #viewModeIconApps,
+    .view-mode-btn.is-apps #viewModeIconApps {
+      display: none !important;
+    }
+
+    html.apps-mode #viewModeIconWeb,
+    body.apps-mode #viewModeIconWeb,
+    .view-mode-btn.is-apps #viewModeIconWeb {
+      display: inline-block !important;
+    }
+
     html.apps-mode .welcome-hint,
     body.apps-mode .welcome-hint,
     html.apps-mode .carousel-btn,
@@ -2895,8 +2916,8 @@
         viewModeBtn.setAttribute('aria-pressed', String(isApps));
         viewModeBtn.title = isApps ? 'Switch to Webpage Mode' : 'Switch to Apps Mode';
         viewModeBtn.setAttribute('aria-label', isApps ? 'Switch to Webpage Mode' : 'Switch to Apps Mode');
-        viewModeIconApps.style.display = isApps ? 'none' : '';
-        viewModeIconWeb.style.display = isApps ? '' : '';
+        if (viewModeIconApps) viewModeIconApps.style.display = isApps ? 'none' : 'inline-block';
+        if (viewModeIconWeb) viewModeIconWeb.style.display = isApps ? 'inline-block' : 'none';
 
         const trackEl = document.getElementById('carouselTrack');
         if (isApps) {
